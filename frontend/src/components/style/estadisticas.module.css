@@ -1,14 +1,14 @@
 
 /* =========================================================
    PHOSPHOR ICONS
-   ========================================================= */
+========================================================= */
 
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css");
 
 
 /* =========================================================
    ESTADÍSTICAS — ACTIVA
-   ========================================================= */
+========================================================= */
 
 .statsSection {
   position: relative;
@@ -57,20 +57,22 @@
 }
 
 
-/* INTRODUCCIÓN */
+/* =========================================================
+   INTRODUCCIÓN
+========================================================= */
 
 .statsIntro {
   position: relative;
   z-index: 1;
   max-width: 620px;
-  margin: 0 auto 40px;
+  margin: -10px auto 40px;
   text-align: center;
 }
 
 .statsMiniTitle {
   display: inline-block;
   color: #C7E600;
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -79,12 +81,14 @@
 .statsIntro p {
   margin-top: 12px;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
 
-/* GRID */
+/* =========================================================
+   GRID
+========================================================= */
 
 .statsGrid {
   position: relative;
@@ -97,7 +101,8 @@
 
 /* =========================================================
    TARJETAS
-   ========================================================= */
+========================================================= */
+
 .statItem {
   display: flex;
   align-items: center;
@@ -120,20 +125,16 @@
 
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 
- transition:
+  transition:
     transform 0.3s ease,
     background 0.3s ease,
     box-shadow 0.3s ease;
 }
 
- transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
 
 /* =========================================================
    ICONOS PHOSPHOR
-   ========================================================= */
+========================================================= */
 
 .statIconContainer {
   display: flex;
@@ -141,8 +142,10 @@
   justify-content: center;
   flex-shrink: 0;
 
-  width: 50px;
-  height: 50px;
+  width: 56px;
+  height: 56px;
+
+  margin-left: -12px;
 
   border: 1px solid rgba(199, 230, 0, 0.35);
   border-radius: 15px;
@@ -156,11 +159,13 @@
   justify-content: center;
 
   color: #C7E600;
-  font-size: 25px;
+  font-size: 32px;
 }
 
 
-/* CONTENIDO */
+/* =========================================================
+   CONTENIDO
+========================================================= */
 
 .statContent {
   min-width: 0;
@@ -193,7 +198,7 @@
 
 /* =========================================================
    ONDA INFERIOR
-   ========================================================= */
+========================================================= */
 
 .statsWave {
   position: absolute;
@@ -215,7 +220,7 @@
 
 /* =========================================================
    RESPONSIVE
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 1024px) {
   .statsGrid {
@@ -250,13 +255,12 @@
   }
 
   .statIconContainer {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 52px;
+    height: 52px;
   }
 
   .statIcon {
-    font-size: 23px;
+    font-size: 28px;
   }
 
   .statNumber {

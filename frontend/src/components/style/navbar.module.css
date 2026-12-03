@@ -1,4 +1,3 @@
-
 /* =========================================================
    ACTIVA — BARRA GOV.CO
 ========================================================= */
@@ -38,7 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 /* =========================================================
@@ -68,9 +67,9 @@
   justify-content: center;
 
   flex-shrink: 0;
-  width: 125px;
-  height: 65px;
-  margin-right: 22px;
+  width: 112px;
+  height: 60px;
+  margin-right: 16px;
 
   text-decoration: none;
 }
@@ -78,8 +77,8 @@
 .navbar-logo img {
   display: block;
   width: 100%;
-  max-width: 125px;
-  max-height: 58px;
+  max-width: 112px;
+  max-height: 52px;
   height: auto;
   object-fit: contain;
 
@@ -142,12 +141,12 @@
 .navbar-parent > a {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 24px 0;
+  gap: 3px;
+  padding: 20px 0;
 
   color: var(--text-main, #24364d);
   text-decoration: none;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.2px;
@@ -168,7 +167,7 @@
 .navbar-parent > a,
 .navbar-dropdown > a,
 .menu-item-simple * {
-  font-size: 0.9rem;
+  font-size: 10.5px;
 }
 
 .navbar-parent {
@@ -189,7 +188,7 @@
   justify-content: center;
   flex-shrink: 0;
 
-  padding: 5px;
+  padding: 3px;
   border: 0;
   background: transparent;
   color: var(--text-main, #24364d);
@@ -207,6 +206,12 @@
   transform: rotate(180deg);
 }
 
+.main-toggle svg,
+.submenu-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* =========================================================
    MENÚS DESPLEGABLES PRINCIPALES
 ========================================================= */
@@ -217,9 +222,9 @@
   left: 50%;
   z-index: 3000;
 
-  width: 310px;
-  max-width: min(310px, 90vw);
-  padding: 12px;
+  width: 280px;
+  max-width: min(280px, 90vw);
+  padding: 9px;
   box-sizing: border-box;
 
   background: var(--menu-bg, #ffffff);
@@ -285,10 +290,10 @@
 .transparency-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 
-  padding: 14px 16px;
-  margin-bottom: 8px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
   border-radius: 12px;
 
   background: linear-gradient(
@@ -298,14 +303,14 @@
   );
 
   color: var(--brand-blue, #0072ce);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .transparency-title::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
 
@@ -335,12 +340,12 @@
 
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
-  border-radius: 11px;
+  padding: 9px 11px;
+  border-radius: 9px;
 
   color: var(--text-main, #24364d);
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.45;
 
@@ -390,7 +395,7 @@
   justify-content: center;
   flex-shrink: 0;
 
-  padding: 10px;
+  padding: 7px;
   border: 0;
   border-radius: 8px;
 
@@ -427,9 +432,9 @@
   left: calc(100% + 8px);
   z-index: 3001;
 
-  width: 300px;
-  max-width: min(300px, 85vw);
-  padding: 10px;
+  width: 270px;
+  max-width: min(270px, 85vw);
+  padding: 8px;
   box-sizing: border-box;
 
   background: var(--menu-bg, #ffffff);
@@ -467,8 +472,8 @@
 }
 
 .transparency-submenu .transparency-item > a {
-  padding: 11px 12px;
-  font-size: 12px;
+  padding: 8px 10px;
+  font-size: 10.5px;
 }
 
 /* =========================================================
@@ -518,14 +523,18 @@
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
-.navbar-socials svg,
+.navbar-socials svg {
+  width: 17px;
+  height: 17px;
+}
+
 .navbar-actions svg {
-  width: 25px;
-  height: 25px;
+  width: 18px;
+  height: 18px;
 }
 
 .navbar-actions button,
@@ -536,9 +545,9 @@
   justify-content: center;
   flex-shrink: 0;
 
-  width: 38px;
-  height: 38px;
-  padding: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 3px;
 
   border: none;
   border-radius: 8px;
@@ -755,7 +764,7 @@
     box-sizing: border-box;
     padding: 12px 8px;
 
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.4;
     white-space: normal;
   }
@@ -813,15 +822,15 @@
   }
 
   .transparency-title {
-    padding: 11px 12px;
-    font-size: 13px;
+    padding: 10px 11px;
+    font-size: 12px;
   }
 
   .transparency-item > a,
   .submenu-parent > a {
-    min-height: 42px;
-    padding: 10px 11px;
-    font-size: 12px;
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 11px;
   }
 
   .submenu-parent {
@@ -829,8 +838,8 @@
   }
 
   .submenu-toggle {
-    width: 38px;
-    min-height: 40px;
+    width: 34px;
+    min-height: 36px;
   }
 
   /* Submenús internos */
@@ -870,9 +879,9 @@
   }
 
   .transparency-submenu .transparency-item > a {
-    min-height: 40px;
-    padding: 9px 10px;
-    font-size: 11.5px;
+    min-height: 38px;
+    padding: 8px 9px;
+    font-size: 10.5px;
   }
 }
 
@@ -917,7 +926,7 @@
   .navbar-menu > li > a,
   .navbar-parent > a {
     min-height: 44px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .transparency-menu {
@@ -936,9 +945,9 @@
   }
 
   .transparency-submenu .transparency-item > a {
-    min-height: 38px;
-    padding: 8px 9px;
-    font-size: 11px;
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 10px;
   }
 
   .navbar-search {

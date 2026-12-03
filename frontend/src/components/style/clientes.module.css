@@ -1,11 +1,11 @@
 
 /* =========================================================
    CLIENTES ACTIVA
-   ========================================================= */
+========================================================= */
 
 .clientsSection {
   position: relative;
-  padding: 100px 0 110px;
+  padding: 45px 0 60px;
   overflow: hidden;
 
   background:
@@ -24,33 +24,27 @@
 
 /* =========================================================
    ENCABEZADO
-   ========================================================= */
+========================================================= */
+
 
 .sectionHeader {
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-bottom: 55px;
+  margin-bottom: 38px;
 }
 
+
 .badgeTitle {
-  display: inline-block;
-  padding: 6px 16px;
-  margin-bottom: 14px;
-
-  background: rgba(0, 0, 0, 0.12);
-  color: var(--brand-green);
-
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
+  display: none;
 }
 
 .sectionHeader h2 {
   color: var(--brand-blue);
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
   font-weight: 800;
   line-height: 1.15;
+  margin: 0;
 }
 
 .sectionHeader h2 span {
@@ -58,33 +52,34 @@
 }
 
 .sectionHeader p {
-  max-width: 850px;
-  margin: 15px auto 0;
+  max-width: 750px;
+  margin: 16px auto 0;
 
   color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
+
 
 /* =========================================================
    CONTENEDOR DEL CARRUSEL
-   ========================================================= */
+========================================================= */
 
 .clientsCarousel {
   position: relative;
 
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 
   width: 100%;
-  max-width: 1450px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 /* =========================================================
    VENTANA
-   ========================================================= */
+========================================================= */
 
 .clientsViewport {
   position: relative;
@@ -92,7 +87,7 @@
   min-width: 0;
   overflow: hidden;
 
-  padding: 25px 5px 35px;
+  padding: 18px 5px 25px;
 
   mask-image: linear-gradient(
     to right,
@@ -115,12 +110,12 @@
 
 /* =========================================================
    PISTA
-   ========================================================= */
+========================================================= */
 
 .clientsTrack {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   width: max-content;
 
   will-change: transform;
@@ -144,20 +139,20 @@
 
 /* =========================================================
    LOGOS
-   ========================================================= */
+========================================================= */
 
 .clientLogo {
   position: relative;
 
-  width: 180px;
-  min-width: 180px;
-  height: 180px;
+  width: 145px;
+  min-width: 145px;
+  height: 145px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 24px;
+  padding: 20px;
 
   background: #ffffff;
 
@@ -168,7 +163,7 @@
   flex-shrink: 0;
 
   box-shadow:
-    0 10px 30px rgba(0, 80, 70, 0.08),
+    0 8px 24px rgba(0, 80, 70, 0.08),
     0 2px 8px rgba(0, 0, 0, 0.04);
 
   transition:
@@ -235,16 +230,16 @@
 
 /* =========================================================
    HOVER
-   ========================================================= */
+========================================================= */
 
 .clientLogo:hover {
-  transform: translateY(-10px) scale(1.04);
+  transform: translateY(-7px) scale(1.04);
 
   border-color: rgba(0, 166, 81, 0.40);
 
   box-shadow:
-    0 20px 45px rgba(0, 114, 206, 0.13),
-    0 8px 25px rgba(0, 166, 81, 0.12);
+    0 16px 35px rgba(0, 114, 206, 0.13),
+    0 6px 20px rgba(0, 166, 81, 0.12);
 }
 
 .clientLogo:hover::before {
@@ -263,15 +258,15 @@
 
 /* =========================================================
    FLECHAS
-   ========================================================= */
+========================================================= */
 
 .clientsPrev,
 .clientsNext {
   position: relative;
 
-  width: 52px;
-  min-width: 52px;
-  height: 52px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
 
   display: flex;
   align-items: center;
@@ -291,7 +286,7 @@
   cursor: pointer;
   flex-shrink: 0;
 
-  box-shadow: 0 10px 25px rgba(0, 114, 206, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 114, 206, 0.18);
 
   transition:
     transform 0.3s ease,
@@ -324,7 +319,7 @@
 
   color: #173128;
 
-  box-shadow: 0 14px 32px rgba(0, 166, 81, 0.25);
+  box-shadow: 0 12px 26px rgba(0, 166, 81, 0.25);
 }
 
 .clientsPrev:active,
@@ -334,7 +329,7 @@
 
 /* =========================================================
    INDICADORES
-   ========================================================= */
+========================================================= */
 
 .clientsDots {
   display: flex;
@@ -342,12 +337,12 @@
   justify-content: center;
 
   gap: 8px;
-  margin-top: 5px;
+  margin-top: 0;
 }
 
 .clientsDot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 
   padding: 0;
 
@@ -372,8 +367,8 @@
 }
 
 .clientsDot.active {
-  width: 28px;
-  height: 8px;
+  width: 24px;
+  height: 7px;
 
   border-radius: 20px;
 
@@ -389,7 +384,7 @@
 
 /* =========================================================
    MODO OSCURO
-   ========================================================= */
+========================================================= */
 
 :global([data-theme="dark"]) .clientsSection {
   background:
@@ -415,7 +410,7 @@
 
   border-color: rgba(199, 230, 0, 0.12);
 
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.30);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.30);
 }
 
 :global([data-theme="dark"]) .clientLogo::after {
@@ -426,112 +421,70 @@
   border-color: rgba(199, 230, 0, 0.50);
 
   box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.40),
-    0 8px 30px rgba(0, 166, 81, 0.15);
+    0 18px 38px rgba(0, 0, 0, 0.40),
+    0 8px 25px rgba(0, 166, 81, 0.15);
 }
 
 /* =========================================================
    RESPONSIVE — TABLET
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 900px) {
   .clientsSection {
-    padding: 80px 0 90px;
+    padding: 55px 0 65px;
   }
 
   .sectionHeader {
-    margin-bottom: 40px;
-  }
-
-  .clientLogo {
-    width: 155px;
-    min-width: 155px;
-    height: 155px;
-    padding: 21px;
-  }
-
-  .clientsTrack {
-    gap: 22px;
-  }
-
-  .clientsCarousel {
-    gap: 12px;
-  }
-
-  .clientsPrev,
-  .clientsNext {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-  }
-}
-
-/* =========================================================
-   RESPONSIVE — CELULAR
-   ========================================================= */
-
-@media (max-width: 600px) {
-  .clientsSection {
-    padding: 65px 0 75px;
-  }
-
-  .sectionHeader {
-    margin-bottom: 30px;
-  }
-
-  .sectionHeader h2 {
-    font-size: clamp(2.3rem, 9vw, 3rem);
-  }
-
-  .sectionHeader p {
-    font-size: 0.92rem;
-    padding: 0 8px;
-  }
-
-  .clientsCarousel {
-    gap: 8px;
+    margin-bottom: 25px;
   }
 
   .clientLogo {
     width: 130px;
     min-width: 130px;
     height: 130px;
-    padding: 17px;
+    padding: 18px;
   }
 
   .clientsTrack {
-    gap: 16px;
+    gap: 18px;
+  }
+
+  .clientsCarousel {
+    gap: 10px;
   }
 
   .clientsPrev,
   .clientsNext {
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-  }
-
-  .clientsPrev svg,
-  .clientsNext svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .clientsViewport {
-    padding: 20px 3px 28px;
-  }
-
-  .clientsDots {
-    margin-top: 0;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
   }
 }
 
 /* =========================================================
-   PANTALLAS MUY PEQUEÑAS
-   ========================================================= */
+   RESPONSIVE — CELULAR
+========================================================= */
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
+  .clientsSection {
+    padding: 45px 0 55px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 20px;
+  }
+
+  .sectionHeader h2 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .sectionHeader p {
+    font-size: 0.88rem;
+    padding: 0 8px;
+  }
+
   .clientsCarousel {
-    gap: 5px;
+    gap: 7px;
   }
 
   .clientLogo {
@@ -542,20 +495,62 @@
   }
 
   .clientsTrack {
+    gap: 14px;
+  }
+
+  .clientsPrev,
+  .clientsNext {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+
+  .clientsPrev svg,
+  .clientsNext svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .clientsViewport {
+    padding: 15px 3px 22px;
+  }
+
+  .clientsDots {
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   PANTALLAS MUY PEQUEÑAS
+========================================================= */
+
+@media (max-width: 380px) {
+  .clientsCarousel {
+    gap: 5px;
+  }
+
+  .clientLogo {
+    width: 105px;
+    min-width: 105px;
+    height: 105px;
+    padding: 13px;
+  }
+
+  .clientsTrack {
     gap: 12px;
   }
 
   .clientsPrev,
   .clientsNext {
-    width: 32px;
-    min-width: 32px;
-    height: 32px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
   }
 }
 
 /* =========================================================
    ACCESIBILIDAD — MOVIMIENTO REDUCIDO
-   ========================================================= */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .clientsTrack,
