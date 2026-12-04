@@ -1,0 +1,257 @@
+
+/* =========================================================
+   VISOR DE IMÁGENES — ACTIVA
+========================================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(7, 20, 35, 0.78);
+  backdrop-filter: blur(7px);
+
+  animation: aparecer 0.25s ease;
+}
+
+/* ---------- VENTANA ---------- */
+
+.ventana {
+  display: flex;
+  flex-direction: column;
+
+  width: min(1100px, 100%);
+  height: min(850px, 92vh);
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+
+  animation: subir 0.3s ease;
+}
+
+/* ---------- ENCABEZADO ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 18px 24px;
+
+  border-bottom: 1px solid #e8edf2;
+  background: #ffffff;
+}
+
+.documentoInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  color: #0072ce;
+  background: rgba(0, 114, 206, 0.1);
+
+  border-radius: 13px;
+}
+
+.textos {
+  min-width: 0;
+}
+
+.etiqueta {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #00a651;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.textos h2 {
+  margin: 0;
+
+  color: #18334d;
+
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+/* ---------- BOTÓN CERRAR ---------- */
+
+.botonCerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  color: #536579;
+  background: #f1f4f7;
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botonCerrar:hover {
+  color: #ffffff;
+  background: #0072ce;
+  transform: rotate(90deg);
+}
+
+/* ---------- CONTENIDO ---------- */
+
+.contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 20px;
+
+  overflow: auto;
+
+  background: #edf1f5;
+}
+
+.imagen {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 6px;
+
+  box-shadow: 0 5px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- PIE ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 13px 24px;
+
+  color: #718096;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  border-top: 1px solid #e8edf2;
+  background: #ffffff;
+}
+
+/* ---------- ANIMACIONES ---------- */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 650px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .ventana {
+    height: 94vh;
+    border-radius: 13px;
+  }
+
+  .header {
+    padding: 14px;
+  }
+
+  .icono {
+    width: 42px;
+    height: 42px;
+  }
+
+  .textos h2 {
+    font-size: 15px;
+  }
+
+  .contenido {
+    padding: 12px;
+  }
+
+  .footer {
+    padding: 11px 14px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

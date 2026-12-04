@@ -133,6 +133,19 @@
   position: relative;
   z-index: 2;
   max-width: 760px;
+  animation: contentEnter 0.8s ease both;
+}
+
+@keyframes contentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .badge {
@@ -442,7 +455,8 @@
   .decoration,
   .slide,
   .button,
-  .indicator {
+  .indicator,
+  .content {
     animation: none !important;
     transition: none !important;
   }

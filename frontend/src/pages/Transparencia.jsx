@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   Plus,
@@ -9,12 +10,20 @@ import {
   ArrowUpRight,
   Scales,
   FileText,
+  Image as ImageIcon,
 } from "@phosphor-icons/react";
 
 import styles from "../components/style/Transparencia.module.css";
 
 import InformacionNNA from "./InformacionNNA";
 import InformacionMujeres from "./InformacionMujeres";
+
+import VisorPDF from "../components/VisorPDF";
+import VisorImagen from "../components/VisorImagen";
+import VisorExcel from "../components/VisorExcel";
+
+import organigrama from "../assets/organigrama.webp";
+import mapaProcesos from "../assets/mapa-de-procesos.webp";
 
 // =========================================================
 // MÓDULOS DE TRANSPARENCIA
@@ -45,50 +54,50 @@ const modulos = [
       },
       {
         titulo: "Certificación ITA de acciones de mejora veedurías",
-        descripcion: "Descargar documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-veedurias.pdf",
       },
       {
         titulo: "Certificación ITA de Contenido decisiones",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-contenidos-decisiones.pdf",
       },
       {
         titulo:
           "Certificación ITA de formatos o modelos de contratos o pliegos tipo",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-formatos-modelos.pdf",
       },
       {
         titulo: "Certificación ITA de la Agenda Regulatoria",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-agenda-regulatoria.pdf",
       },
       {
         titulo: "Certificación ITA de la Rendición de Cuentas",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-rendicion-cuentas.pdf",
       },
       {
         titulo: "Certificación ITA de la Normativa para Comentarios",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-proyectos-normativos.pdf",
       },
       {
         titulo: "Certificación ITA de Tramites",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-tramites.pdf",
       },
       {
         titulo: "Certificación ITA de SUIN",
-        descripcion: "Documento PDF",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/certificacion-ita-SUIN.pdf",
       },
@@ -118,7 +127,7 @@ const modulos = [
       },
       {
         titulo: "Manual de Funciones y Deberes",
-        descripcion: "Consultar documento",
+        descripcion: "Visualizar documento PDF",
         icono: "pdf",
         archivo: "/Transparencia/RESOLUCION-006-MANUAL-DE-FUNCIONES.pdf",
       },
@@ -150,18 +159,23 @@ const modulos = [
         elementos: [
           {
             titulo: "Organigrama",
-            descripcion: "Consultar estructura organizacional",
-            icono: "pdf",
+            descripcion: "Visualizar organigrama",
+            icono: "imagen",
+            tipo: "imagen",
+            archivo: organigrama,
           },
           {
             titulo: "Mapa de procesos",
-            descripcion: "Consultar procesos de ACTIVA",
-            icono: "pdf",
+            descripcion: "Visualizar mapa de procesos",
+            icono: "imagen",
+            tipo: "imagen",
+            archivo: mapaProcesos,
           },
           {
             titulo: "Calendario de Actividades",
             descripcion: "Consultar calendario",
             icono: "link",
+            ruta: "/calendario",
           },
         ],
       },
@@ -172,17 +186,20 @@ const modulos = [
             titulo: "Solicitudes, quejas y reclamos",
             descripcion: "Acceder al mecanismo de atención",
             icono: "link",
-            externo: "https://activa.com.co/pqrs/",
+            ruta: "/pqrsdf",
           },
           {
             titulo: "Entes y autoridades que lo vigilan",
-            descripcion: "Consultar información",
-            icono: "pdf",
+            descripcion: "Visualizar documento Excel",
+            icono: "excel",
+            tipo: "excel",
+            archivo:
+              "/Transparencia/Entes-Autoridades-que-lo-vigilan.xlsx",
           },
           {
             titulo:
               "Servicio al público, normas, formularios y protocolos de atención",
-            descripcion: "Consultar documentos",
+            descripcion: "Consultar documentos PDF",
             icono: "pdf",
           },
         ],
@@ -192,52 +209,52 @@ const modulos = [
         elementos: [
           {
             titulo: "Caracterización Eventos ACTIVA",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Gestión Administrativa",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Programa de Gestión Documental",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Gestión Financiera",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Gestión de Talentos",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Mejoramiento Activo",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Orientación Estratégica",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Proyectos de Operación Logística",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Relacionamiento Corporativo",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
           {
             titulo: "Caracterización Suministro de Bienes y Servicios",
-            descripcion: "Caracterización",
+            descripcion: "Consultar documento PDF",
             icono: "pdf",
           },
         ],
@@ -245,26 +262,60 @@ const modulos = [
     ],
   },
   {
-    numero: "05",
-    titulo: "CONTRATACIÓN",
-    elementos: [],
-  },
+  numero: "05",
+  titulo: "CONTRATACIÓN",
+  elementos: [
+    {
+      titulo: "Información de gestión contractual en el SECOP",
+      descripcion: "Consultar información contractual",
+      icono: "link",
+      externo: "https://community.secop.gov.co/Public/Common/GoogleReCaptcha/Index?previousUrl=https%3a%2f%2fcommunity.secop.gov.co%2fPublic%2fTendering%2fContractNoticeManagement%2fIndex%3fcurrentLanguage%3des-CO%26Page%3dlogin%26Country%3dCO%26SkinName%3dCCE",
+    },
+    {
+      titulo: "Publicación de la ejecución de los contratos",
+      descripcion: "Consultar publicación",
+      icono: "link",
+      externo: "http://www.gestiontransparente.com/",
+    },
+    {
+      titulo: "Manual de Contratación – Acuerdo 001 de 2023",
+      descripcion: "Visualizar documento PDF",
+      icono: "pdf",
+      tipo: "pdf",
+      archivo:
+        "/Transparencia/Manual de Contratación – Acuerdo 001 de 2023.pdf",
+    },
+    {
+      titulo: "Plan Anual de Adquisiciones",
+      descripcion: "Visualizar documento Excel",
+      icono: "excel",
+      tipo: "excel",
+      archivo: "/Transparencia/Plan-anual-de-adquisiciones.xlsx",
+    },
+    {
+      titulo: "Contratistas 2026",
+      descripcion: "Visualizar documento Excel",
+      icono: "excel",
+      tipo: "excel",
+      archivo: "/Transparencia/Contratistas2026.xlsx",
+    },
+    {
+      titulo: "Formato de Seguimiento Contractual – SBS-F67",
+      descripcion: "Visualizar documento Excel",
+      icono: "excel",
+      tipo: "excel",
+      archivo:
+        "/Transparencia/SBS-F67 - Formato de Seguimiento Contractual.xlsx",
+    },
+  ],
+},
   {
     numero: "06",
     titulo: "PLANEACIÓN",
     secciones: [
-      {
-        titulo: "Planeación y gestión",
-        elementos: [],
-      },
-      {
-        titulo: "Resoluciones de presupuesto",
-        elementos: [],
-      },
-      {
-        titulo: "Ejecución presupuestal",
-        elementos: [],
-      },
+      { titulo: "Planeación y gestión", elementos: [] },
+      { titulo: "Resoluciones de presupuesto", elementos: [] },
+      { titulo: "Ejecución presupuestal", elementos: [] },
     ],
   },
   {
@@ -380,6 +431,8 @@ const modulos = [
 const iconos = {
   pdf: FilePdf,
   link: LinkSimple,
+  imagen: ImageIcon,
+  excel: FileText,
 };
 
 // =========================================================
@@ -387,6 +440,8 @@ const iconos = {
 // =========================================================
 
 function Transparencia() {
+  const navigate = useNavigate();
+
   const [abiertos, setAbiertos] = useState([]);
   const [vistaActual, setVistaActual] = useState(null);
 
@@ -394,7 +449,7 @@ function Transparencia() {
     setAbiertos((actuales) =>
       actuales.includes(numero)
         ? actuales.filter((item) => item !== numero)
-        : [...actuales, numero],
+        : [...actuales, numero]
     );
   };
 
@@ -425,13 +480,32 @@ function Transparencia() {
           <small>{elemento.descripcion}</small>
         </span>
 
-        {elemento.externo && (
+        {(elemento.externo ||
+          elemento.ruta ||
+          elemento.tipo === "imagen" ||
+          elemento.tipo === "excel") && (
           <ArrowUpRight className={styles.linkArrow} size={19} />
         )}
       </>
     );
 
+    // NAVEGACIÓN A OTRAS PÁGINAS
+
+    if (elemento.ruta) {
+      return (
+        <button
+          type="button"
+          className={styles.moduleLink}
+          key={indice}
+          onClick={() => navigate(elemento.ruta)}
+        >
+          {contenido}
+        </button>
+      );
+    }
+
     // VISTAS INTERNAS
+
     if (elemento.vista) {
       return (
         <button
@@ -445,21 +519,71 @@ function Transparencia() {
       );
     }
 
-    // ARCHIVOS PDF
-    if (elemento.archivo) {
+    // VISOR DE IMÁGENES
+
+    if (elemento.tipo === "imagen" && elemento.archivo) {
       return (
-        <a
+        <button
+          type="button"
           className={styles.moduleLink}
-          href={elemento.archivo}
-          download
           key={indice}
+          onClick={() =>
+            setVistaActual({
+              tipo: "imagen",
+              archivo: elemento.archivo,
+              titulo: elemento.titulo,
+            })
+          }
         >
           {contenido}
-        </a>
+        </button>
+      );
+    }
+
+    // VISOR PDF
+
+    if (elemento.icono === "pdf" && elemento.archivo) {
+      return (
+        <button
+          type="button"
+          className={styles.moduleLink}
+          key={indice}
+          onClick={() =>
+            setVistaActual({
+              tipo: "pdf",
+              archivo: elemento.archivo,
+              titulo: elemento.titulo,
+            })
+          }
+        >
+          {contenido}
+        </button>
+      );
+    }
+
+    // VISOR EXCEL
+
+    if (elemento.tipo === "excel" && elemento.archivo) {
+      return (
+        <button
+          type="button"
+          className={styles.moduleLink}
+          key={indice}
+          onClick={() =>
+            setVistaActual({
+              tipo: "excel",
+              archivo: elemento.archivo,
+              titulo: elemento.titulo,
+            })
+          }
+        >
+          {contenido}
+        </button>
       );
     }
 
     // ENLACES EXTERNOS
+
     if (elemento.externo) {
       return (
         <a
@@ -482,20 +606,21 @@ function Transparencia() {
   };
 
   // =======================================================
-  // CONTENIDO DE LA PÁGINA
+  // VISTAS INTERNAS
   // =======================================================
+
+  const mostrandoNNA = vistaActual === "InformacionNNA";
+  const mostrandoMujeres = vistaActual === "InformacionMujeres";
 
   return (
     <div className={styles.transparenciaPage}>
-      {vistaActual === "InformacionNNA" ? (
+      {mostrandoNNA ? (
         <InformacionNNA />
-      ) : vistaActual === "InformacionMujeres" ? (
+      ) : mostrandoMujeres ? (
         <InformacionMujeres />
       ) : (
         <main>
-          {/* =====================================================
-              ENCABEZADO
-          ===================================================== */}
+          {/* ENCABEZADO */}
 
           <section className={styles.hero}>
             <div className={styles.heroContent}>
@@ -512,9 +637,7 @@ function Transparencia() {
             </div>
           </section>
 
-          {/* =====================================================
-              INTRODUCCIÓN
-          ===================================================== */}
+          {/* INTRODUCCIÓN */}
 
           <section className={styles.intro}>
             <div className={styles.introIcon}>
@@ -526,15 +649,13 @@ function Transparencia() {
               información institucional, administrativa y de gestión, en
               cumplimiento de los principios de transparencia, acceso a la
               información pública y rendición de cuentas. Nuestro objetivo es
-              garantizar que cualquier persona pueda conocer cómo funciona la
-              entidad, cómo se toman las decisiones y cómo se gestionan los
-              recursos.
+              garantizar que cualquier persona pueda conocer cómo funciona
+              la entidad, cómo se toman las decisiones y cómo se gestionan
+              los recursos.
             </p>
           </section>
 
-          {/* =====================================================
-              MÓDULOS
-          ===================================================== */}
+          {/* MÓDULOS */}
 
           <section className={styles.modulesSection}>
             <div className={styles.sectionHeading}>
@@ -551,28 +672,17 @@ function Transparencia() {
                 const estaAbierto = abiertos.includes(modulo.numero);
 
                 return (
-                  <details
-                    className={styles.module}
+                  <div
+                    className={`${styles.module} ${
+                      estaAbierto ? styles.moduleOpen : ""
+                    }`}
                     key={modulo.numero}
-                    open={estaAbierto}
-                    onToggle={(e) => {
-                      const abierto = e.currentTarget.open;
-
-                      setAbiertos((actuales) =>
-                        abierto
-                          ? [...new Set([...actuales, modulo.numero])]
-                          : actuales.filter(
-                              (item) => item !== modulo.numero,
-                            ),
-                      );
-                    }}
                   >
-                    <summary
+                    <button
+                      type="button"
                       className={styles.moduleSummary}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        toggleModulo(modulo.numero);
-                      }}
+                      aria-expanded={estaAbierto}
+                      onClick={() => toggleModulo(modulo.numero)}
                     >
                       <div className={styles.moduleInfo}>
                         <span className={styles.moduleNumber}>
@@ -591,34 +701,71 @@ function Transparencia() {
                           <Plus size={20} />
                         )}
                       </span>
-                    </summary>
+                    </button>
 
-                    <div className={styles.moduleContent}>
-                      {modulo.elementos?.length > 0 && (
-                        <div className={styles.moduleLinksGrid}>
-                          {modulo.elementos.map(renderElemento)}
+                    <div
+                      className={styles.moduleContentWrapper}
+                      aria-hidden={!estaAbierto}
+                    >
+                      <div className={styles.moduleContentInner}>
+                        <div className={styles.moduleContent}>
+                          {modulo.elementos?.length > 0 && (
+                            <div className={styles.moduleLinksGrid}>
+                              {modulo.elementos.map(renderElemento)}
+                            </div>
+                          )}
+
+                          {modulo.secciones?.map((seccion, indice) => (
+                            <div
+                              className={styles.moduleSubsection}
+                              key={indice}
+                            >
+                              <h4>{seccion.titulo}</h4>
+
+                              <div className={styles.moduleLinksGrid}>
+                                {seccion.elementos.map(renderElemento)}
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      )}
-
-                      {modulo.secciones?.map((seccion, indice) => (
-                        <div
-                          className={styles.moduleSubsection}
-                          key={indice}
-                        >
-                          <h4>{seccion.titulo}</h4>
-
-                          <div className={styles.moduleLinksGrid}>
-                            {seccion.elementos.map(renderElemento)}
-                          </div>
-                        </div>
-                      ))}
+                      </div>
                     </div>
-                  </details>
+                  </div>
                 );
               })}
             </div>
           </section>
         </main>
+      )}
+
+      {/* VISOR PDF */}
+
+      {vistaActual?.tipo === "pdf" && (
+        <VisorPDF
+          titulo={vistaActual.titulo}
+          archivo={vistaActual.archivo}
+          onCerrar={() => setVistaActual(null)}
+        />
+      )}
+
+      {/* VISOR DE IMÁGENES */}
+
+      {vistaActual?.tipo === "imagen" && (
+        <VisorImagen
+          titulo={vistaActual.titulo}
+          archivo={vistaActual.archivo}
+          onCerrar={() => setVistaActual(null)}
+        />
+      )}
+
+      {/* VISOR EXCEL */}
+
+      {vistaActual?.tipo === "excel" && (
+        <VisorExcel
+          titulo={vistaActual.titulo}
+          archivo={vistaActual.archivo}
+          onCerrar={() => setVistaActual(null)}
+        />
       )}
     </div>
   );

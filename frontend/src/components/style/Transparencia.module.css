@@ -1,25 +1,12 @@
-
-/* =========================================================
-   TRANSPARENCIA - ACTIVA
-   Paleta institucional: Lima + Verde + Azul
-========================================================= */
-
-
-/* =========================================================
-   VARIABLES
-========================================================= */
-
 .transparenciaPage {
     --trans-lima: #C7E600;
     --trans-verde: #00A651;
     --trans-azul: #0072CE;
 
-    --trans-gradient: linear-gradient(
-        135deg,
-        #C7E600 0%,
-        #00A651 48%,
-        #0072CE 100%
-    );
+    --trans-gradient: linear-gradient(135deg,
+            #C7E600 0%,
+            #00A651 48%,
+            #0072CE 100%);
 
     --trans-bg: #f7faf8;
     --trans-card: #ffffff;
@@ -66,13 +53,11 @@
     overflow: hidden;
 
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgba(0, 47, 91, 0.78) 0%,
             rgba(0, 85, 120, 0.72) 45%,
             rgba(0, 114, 206, 0.45) 75%,
-            rgba(0, 166, 81, 0.30) 100%
-        ),
+            rgba(0, 166, 81, 0.30) 100%),
         url("../../assets/header1.jpeg") center / cover no-repeat;
 }
 
@@ -91,12 +76,10 @@
     height: 360px;
     top: -150px;
     right: -100px;
-    background: radial-gradient(
-        circle,
-        rgba(199, 230, 0, 0.28),
-        rgba(199, 230, 0, 0.03) 70%,
-        transparent 75%
-    );
+    background: radial-gradient(circle,
+            rgba(199, 230, 0, 0.28),
+            rgba(199, 230, 0, 0.03) 70%,
+            transparent 75%);
 }
 
 .hero::after {
@@ -104,11 +87,9 @@
     height: 280px;
     bottom: -100px;
     left: 8%;
-    background: radial-gradient(
-        circle,
-        rgba(0, 166, 81, 0.25),
-        transparent 75%
-    );
+    background: radial-gradient(circle,
+            rgba(0, 166, 81, 0.25),
+            transparent 75%);
     animation-delay: -3s;
 }
 
@@ -171,6 +152,7 @@
 ========================================================= */
 
 @keyframes transFloat {
+
     0%,
     100% {
         transform: translateY(0) translateX(0);
@@ -243,7 +225,7 @@
     text-align: center;
 }
 
-.sectionHeading > span {
+.sectionHeading>span {
     display: inline-block;
     margin-bottom: 13px;
 
@@ -510,6 +492,13 @@
         box-shadow 0.3s ease,
         border-color 0.3s ease,
         background 0.3s ease;
+
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .moduleLink::before {
@@ -818,4 +807,76 @@
         font-size: 13px;
     }
 
+}
+
+
+/* =========================================================
+   APERTURA Y CIERRE SUAVE DE LOS MÓDULOS
+========================================================= */
+
+/* El encabezado ahora funciona como botón */
+
+.moduleSummary {
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    background: transparent;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Animación real de altura */
+
+.moduleContentWrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moduleOpen .moduleContentWrapper {
+    grid-template-rows: 1fr;
+}
+
+/* Permite que el contenido se recoja sin saltos */
+
+.moduleContentInner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Contenido interior */
+
+.moduleContent {
+    animation: none;
+}
+
+/* Línea divisoria al abrir */
+
+.moduleOpen .moduleContent {
+    border-top: 1px solid var(--trans-border);
+}
+
+/* Animación del botón */
+
+.moduleToggle {
+    transition:
+        transform 0.45s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.moduleOpen .moduleToggle {
+    transform: rotate(180deg);
+}
+
+/* Respeto por usuarios que prefieren menos movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    .moduleContentWrapper,
+    .moduleToggle {
+        transition: none;
+    }
 }

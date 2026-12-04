@@ -9,19 +9,10 @@ import {
 import styles from "./style/HeaderImagenes.module.css";
 
 function HeaderImagenes({
-  images = [],
-  image,
-  eyebrow = "Empresa de la Gobernación de Antioquia",
-  title,
-  highlight,
-  description,
-  primaryButton,
-  secondaryButton,
+  slides = [],
   interval = 6000,
   sideInfo = "ANTIOQUIA · COLOMBIA",
 }) {
-  const slides = images.length > 0 ? images : image ? [image] : [];
-
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
@@ -37,6 +28,8 @@ function HeaderImagenes({
 
     return () => clearInterval(timer);
   }, [slides.length, interval]);
+
+  const currentSlide = slides[activeSlide] || slides[0];
 
   const renderButton = (button, primary = false) => {
     if (!button) return null;
@@ -81,17 +74,21 @@ function HeaderImagenes({
     );
   };
 
+  if (!currentSlide) return null;
+
   return (
     <header className={styles.hero}>
       {/* IMÁGENES */}
       <div className={styles.carousel}>
-        {slides.map((src, index) => (
+        {slides.map((slide, index) => (
           <div
-            key={`${src}-${index}`}
+            key={`${slide.image}-${index}`}
             className={`${styles.slide} ${
               activeSlide === index ? styles.active : ""
             }`}
-            style={{ backgroundImage: `url("${src}")` }}
+            style={{
+              backgroundImage: `url("${slide.image}")`,
+            }}
             aria-hidden="true"
           />
         ))}
@@ -105,36 +102,42 @@ function HeaderImagenes({
       <div className={`${styles.decoration} ${styles.decorationTwo}`} />
       <div className={`${styles.decoration} ${styles.decorationThree}`} />
 
-      {/* CONTENIDO */}
+      {/* CONTENIDO DINÁMICO */}
       <div className={styles.container}>
-        <div className={styles.content}>
-          {eyebrow && (
+        <div
+          className={styles.content}
+          key={activeSlide}
+        >
+          {currentSlide.eyebrow && (
             <div className={styles.badge}>
               <span className={styles.badgeDot} />
-              {eyebrow}
+              {currentSlide.eyebrow}
             </div>
           )}
 
           <h1>
-            {title}
-            {highlight && (
+            {currentSlide.title}
+            {currentSlide.highlight && (
               <span className={styles.highlight}>
-                {highlight}
+                {currentSlide.highlight}
               </span>
             )}
           </h1>
 
-          {description && <p>{description}</p>}
+          {currentSlide.description && (
+            <p>{currentSlide.description}</p>
+          )}
 
-          {/* BOTONES OPCIONALES */}
-          {(primaryButton || secondaryButton) && (
+          {/* BOTONES DE CADA DIAPOSITIVA */}
+          {(currentSlide.primaryButton ||
+            currentSlide.secondaryButton) && (
             <div className={styles.actions}>
-              {renderButton(primaryButton, true)}
-              {renderButton(secondaryButton, false)}
+              {renderButton(currentSlide.primaryButton, true)}
+              {renderButton(currentSlide.secondaryButton, false)}
             </div>
           )}
 
-          {/* INDICADORES: SOLO SI HAY VARIAS IMÁGENES */}
+          {/* INDICADORES */}
           {slides.length > 1 && (
             <div
               className={styles.indicators}
