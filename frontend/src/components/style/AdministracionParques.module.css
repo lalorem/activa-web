@@ -19,11 +19,11 @@
   --parques-text: #1d2924;
   --parques-muted: #65716b;
   --parques-border: rgba(0, 114, 206, 0.12);
-  --parques-shadow: 0 15px 40px rgba(0, 80, 70, 0.08);
+  --parques-shadow: 0 10px 28px rgba(0, 80, 70, 0.08);
 
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 55px;
   overflow: hidden;
   background: var(--parques-bg);
   color: var(--parques-text);
@@ -36,7 +36,7 @@
   --parques-text: #f8fafc;
   --parques-muted: #b0bdca;
   --parques-border: #3b5068;
-  --parques-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  --parques-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -46,11 +46,11 @@
 
 .hero {
   position: relative;
-  min-height: 330px;
+  min-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 75px 25px;
+  padding: 55px 20px;
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -78,62 +78,62 @@
       rgba(255, 255, 255, 0.18),
       transparent 28%
     );
-  filter: blur(18px);
+  filter: blur(15px);
 }
 
 .hero::after {
   content: "";
   position: absolute;
-  width: 380px;
-  height: 380px;
-  right: -120px;
-  bottom: -230px;
+  width: 300px;
+  height: 300px;
+  right: -100px;
+  bottom: -190px;
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 50%;
   box-shadow:
-    0 0 0 35px rgba(255, 255, 255, 0.04),
-    0 0 0 75px rgba(255, 255, 255, 0.03);
+    0 0 0 28px rgba(255, 255, 255, 0.04),
+    0 0 0 60px rgba(255, 255, 255, 0.03);
   pointer-events: none;
 }
 
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 750px;
   animation: parquesAppear 0.8s ease both;
 }
 
 .heroLabel {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 18px;
-  margin-bottom: 22px;
+  gap: 7px;
+  padding: 7px 14px;
+  margin-bottom: 16px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
   backdrop-filter: blur(10px);
 }
 
 .hero h1 {
-  margin: 0 0 18px;
+  margin: 0 0 13px;
   color: #ffffff;
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(30px, 4.5vw, 45px);
   font-weight: 900;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
 }
 
 .hero p {
-  max-width: 730px;
+  max-width: 650px;
   margin: 0 auto;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 
@@ -142,19 +142,19 @@
 ======================================== */
 
 .contentSection {
-  padding: 75px 25px 35px;
+  padding: 55px 22px 25px;
 }
 
 .textContent {
-  max-width: 1050px;
+  max-width: 950px;
   margin: 0 auto;
 }
 
 .textContent > p {
-  margin: 0 0 21px;
+  margin: 0 0 16px;
   color: var(--parques-muted);
-  font-size: 15px;
-  line-height: 1.95;
+  font-size: 13px;
+  line-height: 1.8;
   text-align: justify;
 }
 
@@ -164,32 +164,32 @@
 ======================================== */
 
 .managementBox {
-  margin-top: 35px;
-  padding: 30px 35px;
+  margin-top: 25px;
+  padding: 24px 28px;
   border: 1px solid var(--parques-border);
-  border-radius: 21px;
+  border-radius: 17px;
   background: var(--parques-card);
   box-shadow: var(--parques-shadow);
 }
 
 .managementBox h2 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: var(--parques-text);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 900;
 }
 
 .managementIntro {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   color: var(--parques-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .managementBox ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px 25px;
+  gap: 12px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -197,19 +197,19 @@
 
 .managementBox li {
   position: relative;
-  padding-left: 23px;
+  padding-left: 19px;
   color: var(--parques-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .managementBox li::before {
   content: "";
   position: absolute;
-  top: 8px;
+  top: 7px;
   left: 0;
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--parques-gradient);
 }
@@ -220,22 +220,22 @@
 ======================================== */
 
 .gallerySection {
-  width: min(100% - 50px, 1200px);
-  margin: 20px auto 0;
+  width: min(100% - 40px, 1050px);
+  margin: 15px auto 0;
 }
 
 .galleryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 23px;
+  gap: 18px;
 }
 
 .galleryCard {
   position: relative;
-  height: 330px;
+  height: 270px;
   overflow: hidden;
   border: 1px solid var(--parques-border);
-  border-radius: 21px;
+  border-radius: 17px;
   background: var(--parques-card);
   box-shadow: var(--parques-shadow);
 }
@@ -257,7 +257,7 @@
   inset: 0;
   display: flex;
   align-items: flex-end;
-  padding: 25px;
+  padding: 19px;
   opacity: 0;
   background: linear-gradient(
     to top,
@@ -273,9 +273,9 @@
 
 .galleryOverlay span {
   color: #ffffff;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 850;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition: transform 0.35s ease;
 }
 
@@ -283,17 +283,18 @@
   transform: translateY(0);
 }
 
+
 /* ========================================
    CARTEL FINAL DE CONTACTO
 ======================================== */
 
 .contactSection {
   position: relative;
-  width: min(100% - 50px, 1200px);
-  margin: 85px auto 0;
-  padding: 65px 30px;
+  width: min(100% - 40px, 1050px);
+  margin: 65px auto 0;
+  padding: 45px 25px;
   overflow: hidden;
-  border-radius: 27px;
+  border-radius: 22px;
   background: var(--parques-gradient);
   text-align: center;
   isolation: isolate;
@@ -310,71 +311,72 @@
 }
 
 .contactSection::before {
-  width: 350px;
-  height: 350px;
-  top: -230px;
-  left: -90px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 280px;
+  height: 280px;
+  top: -190px;
+  left: -75px;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.05);
 }
 
 .contactSection::after {
-  width: 300px;
-  height: 300px;
-  right: -100px;
-  bottom: -220px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 240px;
+  height: 240px;
+  right: -80px;
+  bottom: -175px;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.05);
 }
 
 .contactContent {
-  max-width: 760px;
+  max-width: 650px;
   margin: 0 auto;
 }
 
 .contactLabel {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
 }
 
 .contactContent h2 {
-  margin: 0 0 15px;
+  margin: 0 0 12px;
   color: #ffffff;
-  font-size: clamp(27px, 4vw, 39px);
+  font-size: clamp(24px, 3.5vw, 33px);
   font-weight: 900;
 }
 
 .contactContent p {
-  max-width: 650px;
-  margin: 0 auto 28px;
+  max-width: 550px;
+  margin: 0 auto 21px;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .contactButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 25px;
+  gap: 8px;
+  padding: 11px 21px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50px;
   background: #ffffff;
   color: #087d4b;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contactButton:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 13px 28px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 11px 23px rgba(0, 0, 0, 0.2);
 }
+
 
 /* ========================================
    ANIMACIÓN
@@ -399,11 +401,11 @@
 
 @media (max-width: 900px) {
   .galleryGrid {
-    gap: 15px;
+    gap: 13px;
   }
 
   .galleryCard {
-    height: 270px;
+    height: 230px;
   }
 
   .managementBox ul {
@@ -413,49 +415,49 @@
 
 @media (max-width: 700px) {
   .hero {
-    min-height: 290px;
-    padding: 60px 22px;
+    min-height: 235px;
+    padding: 45px 18px;
   }
 
   .hero p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .contentSection {
-    padding: 55px 22px 30px;
+    padding: 40px 18px 22px;
   }
 
   .textContent > p {
-    font-size: 14px;
-    line-height: 1.85;
+    font-size: 12px;
+    line-height: 1.75;
   }
 
   .managementBox {
-    padding: 25px 22px;
+    padding: 21px 18px;
   }
 
   .managementBox h2 {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .gallerySection {
-    width: calc(100% - 36px);
-    margin-top: 15px;
+    width: calc(100% - 30px);
+    margin-top: 12px;
   }
 
   .galleryGrid {
     grid-template-columns: 1fr;
-    max-width: 500px;
+    max-width: 430px;
     margin: 0 auto;
-    gap: 20px;
+    gap: 16px;
   }
 
   .galleryCard {
-    height: 300px;
+    height: 250px;
   }
 
   .galleryOverlay {
-    padding: 20px;
+    padding: 16px;
     opacity: 1;
     background: linear-gradient(
       to top,
@@ -466,43 +468,79 @@
 
   .galleryOverlay span {
     transform: none;
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .contactSection {
+    margin-top: 45px;
+    padding: 38px 20px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    min-height: 270px;
-    padding: 55px 18px;
+    min-height: 215px;
+    padding: 40px 16px;
   }
 
   .heroLabel {
-    font-size: 10px;
+    font-size: 9px;
+    padding: 6px 12px;
   }
 
   .hero h1 {
-    font-size: 35px;
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 12px;
   }
 
   .contentSection {
-    padding: 45px 18px 25px;
+    padding: 35px 15px 20px;
   }
 
   .managementBox {
-    padding: 22px 18px;
-    border-radius: 17px;
+    padding: 19px 15px;
+    border-radius: 15px;
   }
 
+  .managementBox h2 {
+    font-size: 16px;
+  }
+
+  .managementIntro,
   .managementBox li {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .gallerySection {
-    width: calc(100% - 28px);
+    width: calc(100% - 26px);
   }
 
   .galleryCard {
-    height: 250px;
+    height: 220px;
+    border-radius: 15px;
+  }
+
+  .contactSection {
+    width: calc(100% - 28px);
+    margin-top: 35px;
+    padding: 32px 16px;
     border-radius: 17px;
+  }
+
+  .contactContent h2 {
+    font-size: 24px;
+  }
+
+  .contactContent p {
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  .contactButton {
+    padding: 10px 18px;
+    font-size: 10px;
   }
 }

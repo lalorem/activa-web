@@ -20,11 +20,11 @@
   --parques-text: #1d2924;
   --parques-muted: #65716b;
   --parques-border: rgba(0, 114, 206, 0.12);
-  --parques-shadow: 0 15px 40px rgba(0, 80, 70, 0.08);
+  --parques-shadow: 0 10px 28px rgba(0, 80, 70, 0.08);
 
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 55px;
   overflow: hidden;
   background: var(--parques-bg);
   color: var(--parques-text);
@@ -37,7 +37,7 @@
   --parques-text: #f8fafc;
   --parques-muted: #b0bdca;
   --parques-border: #3b5068;
-  --parques-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  --parques-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -47,11 +47,11 @@
 
 .hero {
   position: relative;
-  min-height: 330px;
+  min-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 75px 25px;
+  padding: 55px 20px;
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -82,23 +82,23 @@
       transparent 28%
     );
 
-  filter: blur(18px);
+  filter: blur(15px);
 }
 
 .hero::after {
   content: "";
   position: absolute;
-  width: 380px;
-  height: 380px;
-  right: -120px;
-  bottom: -230px;
+  width: 300px;
+  height: 300px;
+  right: -100px;
+  bottom: -190px;
 
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 50%;
 
   box-shadow:
-    0 0 0 35px rgba(255, 255, 255, 0.04),
-    0 0 0 75px rgba(255, 255, 255, 0.03);
+    0 0 0 28px rgba(255, 255, 255, 0.04),
+    0 0 0 60px rgba(255, 255, 255, 0.03);
 
   pointer-events: none;
 }
@@ -106,44 +106,44 @@
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 750px;
   animation: parquesAppear 0.8s ease both;
 }
 
 .heroLabel {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 18px;
-  margin-bottom: 22px;
+  gap: 7px;
+  padding: 7px 14px;
+  margin-bottom: 16px;
 
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.16);
 
   color: #ffffff;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 
   backdrop-filter: blur(10px);
 }
 
 .hero h1 {
-  margin: 0 0 18px;
+  margin: 0 0 13px;
   color: #ffffff;
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(30px, 4.5vw, 45px);
   font-weight: 900;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
 }
 
 .hero p {
-  max-width: 730px;
+  max-width: 650px;
   margin: 0 auto;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 
@@ -152,41 +152,41 @@
 ======================================== */
 
 .introSection {
-  padding: 75px 25px 35px;
+  padding: 50px 22px 25px;
 }
 
 .introContent {
-  max-width: 950px;
+  max-width: 850px;
   margin: 0 auto;
   text-align: center;
 }
 
 .sectionEyebrow {
   display: inline-block;
-  margin-bottom: 13px;
+  margin-bottom: 10px;
   color: var(--parques-green);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
   text-transform: uppercase;
 }
 
 .introContent h2,
 .parkHeading h2,
 .newsHeading h2 {
-  margin: 0 0 17px;
+  margin: 0 0 13px;
   color: var(--parques-text);
-  font-size: clamp(25px, 3.5vw, 34px);
+  font-size: clamp(22px, 3vw, 29px);
   font-weight: 900;
-  letter-spacing: -0.7px;
+  letter-spacing: -0.6px;
 }
 
 .introContent p {
-  max-width: 850px;
+  max-width: 750px;
   margin: 0 auto;
   color: var(--parques-muted);
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 
@@ -195,22 +195,22 @@
 ======================================== */
 
 .parkSection {
-  width: min(100% - 50px, 1150px);
-  margin: 45px auto 0;
+  width: min(100% - 40px, 1050px);
+  margin: 35px auto 0;
 }
 
 .parkHeading {
-  max-width: 950px;
-  margin: 0 auto 30px;
+  max-width: 850px;
+  margin: 0 auto 23px;
   text-align: center;
 }
 
 .parkHeading p {
-  max-width: 850px;
+  max-width: 750px;
   margin: 0 auto;
   color: var(--parques-muted);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 12px;
+  line-height: 1.75;
 }
 
 
@@ -221,20 +221,20 @@
 .infoGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  gap: 13px;
 }
 
 .infoItem {
-  min-height: 155px;
+  min-height: 125px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px;
-  padding: 22px;
+  gap: 6px;
+  padding: 17px;
 
   border: 1px solid var(--parques-border);
-  border-radius: 19px;
+  border-radius: 15px;
   background: var(--parques-card);
   box-shadow: var(--parques-shadow);
 
@@ -245,40 +245,40 @@
 }
 
 .infoItem:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: rgba(0, 166, 81, 0.4);
-  box-shadow: 0 18px 35px rgba(0, 80, 70, 0.12);
+  box-shadow: 0 13px 27px rgba(0, 80, 70, 0.12);
 }
 
 .infoItem > svg {
   color: var(--parques-green);
-  font-size: 23px;
+  font-size: 20px;
 }
 
 .infoItem > span:not(.infoNumber) {
   color: var(--parques-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .infoItem strong {
   color: var(--parques-text);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 850;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .infoItem small {
   color: var(--parques-muted);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 10px;
+  line-height: 1.45;
 }
 
 .infoNumber {
   color: var(--parques-green);
-  font-size: 25px;
+  font-size: 22px;
   font-weight: 950;
-  letter-spacing: -0.7px;
+  letter-spacing: -0.6px;
 }
 
 
@@ -290,18 +290,18 @@
   display: grid;
   grid-template-columns: 1fr 0.85fr;
   align-items: stretch;
-  gap: 22px;
+  gap: 17px;
 }
 
 .volcanData {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 15px;
-  padding: 30px;
+  gap: 12px;
+  padding: 23px;
 
   border: 1px solid var(--parques-border);
-  border-radius: 21px;
+  border-radius: 17px;
   background: var(--parques-card);
   box-shadow: var(--parques-shadow);
 }
@@ -309,8 +309,8 @@
 .volcanData p {
   margin: 0;
   color: var(--parques-muted);
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .volcanData strong {
@@ -322,52 +322,52 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 30px;
+  padding: 23px;
 
-  border-radius: 21px;
+  border-radius: 17px;
   background: var(--parques-gradient);
   box-shadow: var(--parques-shadow);
 }
 
 .resultsBox > span {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
 }
 
 .resultsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .resultsGrid > div {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .resultsGrid strong {
   color: #ffffff;
-  font-size: clamp(27px, 3vw, 37px);
+  font-size: clamp(23px, 2.8vw, 31px);
   font-weight: 950;
 }
 
 .resultsGrid small {
   color: rgba(255, 255, 255, 0.9);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 10px;
+  line-height: 1.45;
 }
 
 .resultsBox > p {
-  margin: 25px 0 0;
-  padding-top: 18px;
+  margin: 19px 0 0;
+  padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.65;
 }
 
 
@@ -376,39 +376,39 @@
 ======================================== */
 
 .newsSection {
-  width: min(100% - 50px, 1150px);
-  margin: 95px auto 0;
+  width: min(100% - 40px, 1050px);
+  margin: 70px auto 0;
 }
 
 .newsHeading {
-  max-width: 750px;
-  margin: 0 auto 45px;
+  max-width: 650px;
+  margin: 0 auto 32px;
   text-align: center;
 }
 
 .newsHeading p {
   margin: 0;
   color: var(--parques-muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .newsList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .newsRow {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 220px 1fr;
   align-items: center;
-  gap: 35px;
-  min-height: 190px;
-  padding: 18px;
+  gap: 25px;
+  min-height: 160px;
+  padding: 14px;
 
   border: 1px solid var(--parques-border);
-  border-radius: 21px;
+  border-radius: 17px;
   background: var(--parques-card);
   box-shadow: var(--parques-shadow);
 
@@ -419,13 +419,14 @@
 }
 
 .newsRow:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(0, 80, 70, 0.13);
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px rgba(0, 80, 70, 0.13);
 }
 
 /* Alternar imagen y texto */
+
 .newsRow:nth-child(even) {
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 220px;
 }
 
 .newsRow:nth-child(even) .newsImage {
@@ -441,9 +442,9 @@
 
 .newsImage {
   width: 100%;
-  height: 175px;
+  height: 145px;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: 12px;
   background: var(--parques-bg);
 }
 
@@ -466,39 +467,39 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 10px 12px;
+  padding: 8px 10px;
 }
 
 .newsNumber {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--parques-green);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 1.7px;
+  letter-spacing: 1.5px;
 }
 
 .newsContent h3 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--parques-text);
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 900;
   line-height: 1.4;
 }
 
 .newsContent p {
-  margin: 0 0 17px;
+  margin: 0 0 13px;
   color: var(--parques-muted);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.65;
 }
 
 .newsContent a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 
   color: var(--parques-green);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
   text-decoration: none;
 
@@ -506,7 +507,7 @@
 }
 
 .newsContent a:hover {
-  gap: 13px;
+  gap: 11px;
   color: var(--parques-blue);
 }
 
@@ -517,11 +518,11 @@
 
 .contactSection {
   position: relative;
-  width: min(100% - 50px, 1200px);
-  margin: 85px auto 0;
-  padding: 65px 30px;
+  width: min(100% - 40px, 1050px);
+  margin: 65px auto 0;
+  padding: 45px 25px;
   overflow: hidden;
-  border-radius: 27px;
+  border-radius: 22px;
   background: var(--parques-gradient);
   text-align: center;
   isolation: isolate;
@@ -538,70 +539,70 @@
 }
 
 .contactSection::before {
-  width: 350px;
-  height: 350px;
-  top: -230px;
-  left: -90px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 280px;
+  height: 280px;
+  top: -190px;
+  left: -75px;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.05);
 }
 
 .contactSection::after {
-  width: 300px;
-  height: 300px;
-  right: -100px;
-  bottom: -220px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 240px;
+  height: 240px;
+  right: -80px;
+  bottom: -175px;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.05);
 }
 
 .contactContent {
-  max-width: 760px;
+  max-width: 650px;
   margin: 0 auto;
 }
 
 .contactLabel {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
 }
 
 .contactContent h2 {
-  margin: 0 0 15px;
+  margin: 0 0 12px;
   color: #ffffff;
-  font-size: clamp(27px, 4vw, 39px);
+  font-size: clamp(24px, 3.5vw, 33px);
   font-weight: 900;
 }
 
 .contactContent p {
-  max-width: 650px;
-  margin: 0 auto 28px;
+  max-width: 550px;
+  margin: 0 auto 21px;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .contactButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 25px;
+  gap: 8px;
+  padding: 11px 21px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50px;
   background: #ffffff;
   color: #087d4b;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contactButton:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 13px 28px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 11px 23px rgba(0, 0, 0, 0.2);
 }
 
 
@@ -636,16 +637,16 @@
   }
 
   .newsRow {
-    grid-template-columns: 220px 1fr;
-    gap: 22px;
+    grid-template-columns: 190px 1fr;
+    gap: 18px;
   }
 
   .newsRow:nth-child(even) {
-    grid-template-columns: 1fr 220px;
+    grid-template-columns: 1fr 190px;
   }
 
   .newsImage {
-    height: 165px;
+    height: 140px;
   }
 }
 
@@ -656,63 +657,63 @@
 
 @media (max-width: 700px) {
   .hero {
-    min-height: 290px;
-    padding: 60px 22px;
+    min-height: 235px;
+    padding: 45px 18px;
   }
 
   .hero p {
-    font-size: 14px;
-  }
-
-  .introSection {
-    padding: 55px 22px 25px;
-  }
-
-  .introContent p {
-    font-size: 14px;
-  }
-
-  .parkSection {
-    width: calc(100% - 36px);
-    margin-top: 45px;
-  }
-
-  .parkHeading p {
     font-size: 13px;
   }
 
+  .introSection {
+    padding: 40px 18px 20px;
+  }
+
+  .introContent p {
+    font-size: 12px;
+  }
+
+  .parkSection {
+    width: calc(100% - 30px);
+    margin-top: 35px;
+  }
+
+  .parkHeading p {
+    font-size: 12px;
+  }
+
   .infoGrid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .infoItem {
-    min-height: 140px;
-    padding: 17px;
+    min-height: 115px;
+    padding: 14px;
   }
 
   .infoNumber {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .volcanData,
   .resultsBox {
-    padding: 24px;
+    padding: 20px;
   }
 
   .newsSection {
-    width: calc(100% - 36px);
-    margin-top: 70px;
+    width: calc(100% - 30px);
+    margin-top: 55px;
   }
 
   .newsHeading {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
   .newsRow,
   .newsRow:nth-child(even) {
     grid-template-columns: 1fr;
-    gap: 15px;
-    padding: 15px;
+    gap: 12px;
+    padding: 12px;
   }
 
   .newsRow:nth-child(even) .newsImage,
@@ -721,22 +722,22 @@
   }
 
   .newsImage {
-    height: 220px;
+    height: 195px;
   }
 
   .newsContent {
-    padding: 5px 4px 8px;
+    padding: 5px 4px 7px;
   }
 
   .newsContent h3 {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .contactSection {
-    width: calc(100% - 36px);
-    margin-top: 60px;
-    padding: 50px 22px;
-    border-radius: 22px;
+    width: calc(100% - 30px);
+    margin-top: 45px;
+    padding: 38px 20px;
+    border-radius: 19px;
   }
 }
 
@@ -747,93 +748,113 @@
 
 @media (max-width: 480px) {
   .hero {
-    min-height: 270px;
-    padding: 55px 18px;
+    min-height: 215px;
+    padding: 40px 16px;
   }
 
   .heroLabel {
-    font-size: 10px;
+    font-size: 9px;
+    padding: 6px 12px;
   }
 
   .hero h1 {
-    font-size: 35px;
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 12px;
   }
 
   .introSection {
-    padding: 45px 18px 20px;
+    padding: 35px 15px 18px;
   }
 
   .introContent h2,
   .parkHeading h2,
   .newsHeading h2 {
-    font-size: 25px;
+    font-size: 22px;
   }
 
   .parkSection {
-    width: calc(100% - 28px);
+    width: calc(100% - 26px);
   }
 
   .infoGrid {
-    gap: 9px;
+    gap: 8px;
   }
 
   .infoItem {
-    min-height: 135px;
-    padding: 14px;
+    min-height: 110px;
+    padding: 12px;
+    border-radius: 13px;
   }
 
   .infoItem strong {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .infoItem small {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .infoNumber {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .volcanData,
   .resultsBox {
-    padding: 20px;
-    border-radius: 17px;
+    padding: 17px;
+    border-radius: 15px;
   }
 
   .volcanData p {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .resultsGrid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .resultsGrid strong {
-    font-size: 27px;
+    font-size: 24px;
+  }
+
+  .resultsGrid small {
+    font-size: 9px;
   }
 
   .newsSection {
-    width: calc(100% - 28px);
+    width: calc(100% - 26px);
   }
 
   .newsImage {
-    height: 190px;
+    height: 175px;
   }
 
   .newsContent h3 {
-    font-size: 16px;
+    font-size: 14px;
+  }
+
+  .newsContent p {
+    font-size: 10px;
   }
 
   .contactSection {
-    width: calc(100% - 28px);
-    padding: 45px 18px;
+    width: calc(100% - 26px);
+    padding: 32px 16px;
+    border-radius: 17px;
   }
 
   .contactContent h2 {
-    font-size: 27px;
+    font-size: 24px;
   }
 
   .contactContent p {
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .contactButton {
+    padding: 10px 18px;
+    font-size: 10px;
   }
 }

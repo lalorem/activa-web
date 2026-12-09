@@ -38,7 +38,7 @@ const equipo = [
     descripcion: [
       'Administrador de Empresas, especialista en Intervención Creativa, especialista en Analítica y Big Data, magister en Investigación de Mercados y Marketing, doctorando en Ciencias Económicas y Empresariales de la Universidad de Granada, España. Su trayectoria integra la gestión pública, la planeación estratégica, la dirección de proyectos, la innovación y el desarrollo organizacional.',
       'Ha participado en iniciativas de transformación institucional y desarrollo territorial, articulando capacidades técnicas, administrativas y estratégicas en entidades públicas, instituciones de educación superior y organizaciones del sector privado. Su experiencia comprende la formulación, gestión y seguimiento de proyectos, el fortalecimiento organizacional y la implementación de estrategias orientadas a la eficiencia, la generación de valor y la toma de decisiones basada en información.',
-      'Combina una visión integral de la administración con el pensamiento estratégico, la analítica y la innovación. Desde la Dirección Administrativa y Financiera de ACTIVA, orienta su gestión al fortalecimiento institucional, la optimización de recursos, la transparencia y la sostenibilidad organizacional, promoviendo procesos que contribuyan al cumplimiento de los objetivos de la entidad y al desarrollo de Antioquia.'
+      'Combina una visión integral de la administración con el pensamiento estratégico, la analítica y la innovación. Desde la Dirección Administrativa y Financiera de ACTIVA, orienta su gestión al fortalecimiento institucional, la optimización de recursos, la transparencia y la sostenibilidad organizacional, promoviendo procesos que contribuyan al cumplimiento de los objetivos de la entidad y al desarrollo de Antioquia.',
     ],
   },
   {
@@ -71,37 +71,38 @@ const equipo = [
 ];
 
 function QuienesSomos() {
-  // Separa el primer nombre para aplicar el estilo bicolor de la referencia
   const dividirNombre = (nombreCompleto) => {
     const partes = nombreCompleto.trim().split(' ');
     const primerNombre = partes[0];
     const apellidos = partes.slice(1).join(' ');
+
     return { primerNombre, apellidos };
   };
 
   return (
     <main className={styles.aboutPage}>
 
-      {/* =================================================
-          HEADER IMAGENES - UNA SOLA FOTOGRAFÍA
-      ================================================= */}
+      {/* HEADER IMAGENES */}
 
       <HeaderImagenes
-        image={quienesSomosImg}
-        eyebrow="Conoce nuestra entidad"
-        title="Transformamos territorios en"
-        highlight="experiencias"
-        description="Somos una empresa industrial y comercial de la Gobernación de Antioquia que conecta personas, territorios y oportunidades a través de experiencias que generan impacto."
-        primaryButton={{
-          text: "Conócenos",
-          href: "#quienes-somos",
-        }}
+        slides={[
+          {
+            image: quienesSomosImg,
+            eyebrow: 'Conoce nuestra entidad',
+            title: 'Transformamos territorios en',
+            highlight: 'experiencias',
+            description:
+              'Somos una empresa industrial y comercial de la Gobernación de Antioquia que conecta personas, territorios y oportunidades a través de experiencias que generan impacto.',
+            primaryButton: {
+              text: 'Conócenos',
+              href: '#quienes-somos',
+            },
+          },
+        ]}
         sideInfo="ANTIOQUIA · COLOMBIA"
       />
 
-      {/* =================================================
-          NUESTRO EQUIPO
-      ================================================= */}
+      {/* NUESTRO EQUIPO */}
 
       <section id="quienes-somos" className={styles.teamEditorial}>
         <header className={styles.teamHeaderCenter}>
@@ -124,7 +125,6 @@ function QuienesSomos() {
                 className={styles.teamCard}
                 key={persona.nombre + index}
               >
-
                 {/* ONDAS DECORATIVAS DE FONDO */}
 
                 <svg
@@ -183,7 +183,7 @@ function QuienesSomos() {
                   </defs>
                 </svg>
 
-                {/* COLUMNA DE FOTOGRAFÍA ORGÁNICA */}
+                {/* FOTOGRAFÍA */}
 
                 <div className={styles.teamImageCol}>
                   <svg
@@ -229,7 +229,7 @@ function QuienesSomos() {
                   </div>
                 </div>
 
-                {/* COLUMNA DE INFORMACIÓN */}
+                {/* INFORMACIÓN DEL GERENTE */}
 
                 <div className={styles.teamTextCol}>
                   <div className={styles.rolePill}>
@@ -274,7 +274,6 @@ function QuienesSomos() {
                     ))}
                   </div>
                 </div>
-
               </article>
             );
           })}

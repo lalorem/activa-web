@@ -20,11 +20,11 @@
   --cafe-text: #1d2924;
   --cafe-muted: #65716b;
   --cafe-border: rgba(0, 114, 206, 0.12);
-  --cafe-shadow: 0 15px 40px rgba(0, 80, 70, 0.08);
+  --cafe-shadow: 0 10px 28px rgba(0, 80, 70, 0.07);
 
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 55px;
   overflow: hidden;
   background: var(--cafe-bg);
   color: var(--cafe-text);
@@ -37,7 +37,7 @@
   --cafe-text: #f8fafc;
   --cafe-muted: #b0bdca;
   --cafe-border: #3b5068;
-  --cafe-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  --cafe-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
 }
 
 
@@ -47,7 +47,7 @@
 
 .hero {
   position: relative;
-  min-height: 590px;
+  min-height: 450px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,43 +62,42 @@
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 720px;
+  padding: 20px;
   animation: cafeAppear 0.8s ease both;
 }
 
 .heroLabel {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 19px;
-  margin-bottom: 22px;
-
+  gap: 7px;
+  padding: 8px 15px;
+  margin-bottom: 17px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.15);
-
   color: #ffffff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1.7px;
+  letter-spacing: 1.4px;
   backdrop-filter: blur(10px);
 }
 
 .hero h1 {
-  margin: 0 0 17px;
+  margin: 0 0 13px;
   color: #ffffff;
-  font-size: clamp(45px, 7vw, 76px);
+  font-size: clamp(36px, 6vw, 62px);
   font-weight: 950;
-  letter-spacing: -2px;
+  letter-spacing: -1.5px;
   text-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
 }
 
 .hero p {
   margin: 0;
   color: rgba(255, 255, 255, 0.96);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 
@@ -107,19 +106,19 @@
 ======================================== */
 
 .introSection {
-  padding: 75px 25px 40px;
+  padding: 50px 22px 30px;
 }
 
 .introContent {
-  max-width: 1000px;
+  max-width: 850px;
   margin: 0 auto;
 }
 
 .introContent p {
-  margin: 0 0 19px;
+  margin: 0 0 14px;
   color: var(--cafe-muted);
-  font-size: 15px;
-  line-height: 1.95;
+  font-size: 13px;
+  line-height: 1.8;
   text-align: justify;
 }
 
@@ -133,35 +132,35 @@
 ======================================== */
 
 .sectionHeading {
-  max-width: 800px;
-  margin: 0 auto 38px;
+  max-width: 700px;
+  margin: 0 auto 28px;
   text-align: center;
 }
 
 .sectionEyebrow {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
   color: var(--cafe-green);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
   text-transform: uppercase;
 }
 
 .sectionHeading h2 {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--cafe-text);
-  font-size: clamp(27px, 4vw, 36px);
+  font-size: clamp(23px, 3.5vw, 31px);
   font-weight: 950;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.6px;
   text-transform: uppercase;
 }
 
 .sectionHeading p {
   margin: 0;
   color: var(--cafe-muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 
@@ -170,28 +169,26 @@
 ======================================== */
 
 .resultsSection {
-  width: min(100% - 50px, 1200px);
-  margin: 35px auto 0;
+  width: min(100% - 40px, 1050px);
+  margin: 25px auto 0;
 }
 
 .resultsCards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 20px;
+  gap: 15px;
 }
 
 .resultCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 27px 24px;
-
+  padding: 21px 19px;
   border: 1px solid var(--cafe-border);
-  border-radius: 22px;
+  border-radius: 17px;
   background: var(--cafe-card);
   box-shadow: var(--cafe-shadow);
-
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -199,54 +196,53 @@
 }
 
 .resultCard:hover {
-  transform: translateY(-7px);
+  transform: translateY(-5px);
   border-color: rgba(0, 166, 81, 0.4);
-  box-shadow: 0 20px 40px rgba(0, 80, 70, 0.13);
+  box-shadow: 0 15px 30px rgba(0, 80, 70, 0.12);
 }
 
 .resultHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
 .resultIcon {
-  width: 47px;
-  height: 47px;
+  width: 39px;
+  height: 39px;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 15px;
+  border-radius: 12px;
   background: rgba(0, 166, 81, 0.1);
   color: var(--cafe-green);
 }
 
 .resultHeader > span {
-  padding: 7px 12px;
+  padding: 6px 10px;
   border-radius: 20px;
   background: rgba(199, 230, 0, 0.2);
   color: #558000;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 950;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .resultCard h3 {
-  margin: 0 0 9px;
+  margin: 0 0 7px;
   color: var(--cafe-text);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 950;
 }
 
 .resultLocation {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: var(--cafe-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 650;
   line-height: 1.5;
 }
@@ -259,14 +255,14 @@
 .resultDivider {
   width: 100%;
   height: 1px;
-  margin: 21px 0;
+  margin: 16px 0;
   background: var(--cafe-border);
 }
 
 .resultCard ul {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 11px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -275,17 +271,17 @@
 .resultCard li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   color: var(--cafe-muted);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .resultBullet {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
-  margin-top: 6px;
+  margin-top: 5px;
   border-radius: 50%;
   background: var(--cafe-gradient);
 }
@@ -296,19 +292,18 @@
 ======================================== */
 
 .gallerySection {
-  margin-top: 95px;
+  margin-top: 65px;
 }
 
 .gallerySection .sectionHeading {
-  padding: 0 25px;
-  margin-bottom: 35px;
+  padding: 0 20px;
+  margin-bottom: 25px;
 }
 
 .galleryViewport {
   width: 100%;
   overflow: hidden;
-  padding: 10px 0 25px;
-
+  padding: 8px 0 20px;
   mask-image: linear-gradient(
     to right,
     transparent,
@@ -328,7 +323,7 @@
 .galleryTrack {
   display: flex;
   width: max-content;
-  gap: 20px;
+  gap: 15px;
   animation: cafeGalleryMove 40s linear infinite;
 }
 
@@ -337,12 +332,12 @@
 }
 
 .galleryItem {
-  width: 310px;
-  height: 220px;
+  width: 260px;
+  height: 180px;
   flex-shrink: 0;
   overflow: hidden;
   border: 1px solid var(--cafe-border);
-  border-radius: 19px;
+  border-radius: 15px;
   background: var(--cafe-card);
   box-shadow: var(--cafe-shadow);
 }
@@ -365,88 +360,86 @@
 ======================================== */
 
 .modelSection {
-  width: min(100% - 50px, 1150px);
-  margin: 85px auto 0;
+  width: min(100% - 40px, 1000px);
+  margin: 65px auto 0;
 }
 
 .modelHeading {
-  max-width: 900px;
-  margin: 0 auto 35px;
+  max-width: 800px;
+  margin: 0 auto 27px;
   text-align: center;
 }
 
 .modelHeading h2 {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: var(--cafe-text);
-  font-size: clamp(27px, 4vw, 35px);
+  font-size: clamp(23px, 3.5vw, 30px);
   font-weight: 950;
 }
 
 .modelHeading p {
   margin: 0;
   color: var(--cafe-muted);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 12px;
+  line-height: 1.8;
   text-align: justify;
 }
 
 .modelGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 17px;
 }
 
 .modelCard {
-  padding: 30px;
+  padding: 23px;
   border: 1px solid var(--cafe-border);
-  border-radius: 22px;
+  border-radius: 17px;
   background: var(--cafe-card);
   box-shadow: var(--cafe-shadow);
-
   transition:
     transform 0.3s ease,
     border-color 0.3s ease;
 }
 
 .modelCard:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: rgba(0, 166, 81, 0.4);
 }
 
 .modelIcon {
-  width: 49px;
-  height: 49px;
+  width: 41px;
+  height: 41px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-
-  border-radius: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
   background: rgba(0, 166, 81, 0.1);
   color: var(--cafe-green);
 }
 
 .modelLabel {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 7px;
   color: var(--cafe-green);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 1.7px;
+  letter-spacing: 1.4px;
 }
 
 .modelCard h3 {
-  margin: 0 0 13px;
+  margin: 0 0 10px;
   color: var(--cafe-text);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 950;
 }
 
 .modelCard > p {
-  margin: 0 0 22px;
+  margin: 0 0 17px;
   color: var(--cafe-muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
   text-align: justify;
 }
 
@@ -459,7 +452,7 @@
 .processList {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 11px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -469,10 +462,10 @@
 .processList li {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 9px;
   color: var(--cafe-muted);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .locationList li svg,
@@ -488,21 +481,20 @@
 ======================================== */
 
 .conclusion {
-  max-width: 1000px;
-  margin: 40px auto 0;
-  padding: 28px 32px;
-
+  max-width: 850px;
+  margin: 30px auto 0;
+  padding: 22px 25px;
   border-left: 4px solid var(--cafe-green);
-  border-radius: 0 17px 17px 0;
+  border-radius: 0 14px 14px 0;
   background: var(--cafe-card);
   box-shadow: var(--cafe-shadow);
 }
 
 .conclusion p {
-  margin: 0 0 15px;
+  margin: 0 0 12px;
   color: var(--cafe-muted);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 12px;
+  line-height: 1.8;
   text-align: justify;
 }
 
@@ -517,11 +509,11 @@
 
 .contactSection {
   position: relative;
-  width: min(100% - 50px, 1200px);
-  margin: 85px auto 0;
-  padding: 65px 30px;
+  width: min(100% - 40px, 1050px);
+  margin: 65px auto 0;
+  padding: 48px 25px;
   overflow: hidden;
-  border-radius: 27px;
+  border-radius: 21px;
   background: var(--cafe-gradient);
   text-align: center;
   isolation: isolate;
@@ -538,73 +530,70 @@
 }
 
 .contactSection::before {
-  width: 350px;
-  height: 350px;
-  top: -230px;
-  left: -90px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 270px;
+  height: 270px;
+  top: -185px;
+  left: -75px;
+  box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.05);
 }
 
 .contactSection::after {
-  width: 300px;
-  height: 300px;
-  right: -100px;
-  bottom: -220px;
-  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.05);
+  width: 230px;
+  height: 230px;
+  right: -75px;
+  bottom: -170px;
+  box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.05);
 }
 
 .contactContent {
-  max-width: 760px;
+  max-width: 650px;
   margin: 0 auto;
 }
 
 .contactLabel {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
 }
 
 .contactContent h2 {
-  margin: 0 0 15px;
+  margin: 0 0 11px;
   color: #ffffff;
-  font-size: clamp(27px, 4vw, 39px);
+  font-size: clamp(24px, 3.5vw, 33px);
   font-weight: 900;
 }
 
 .contactContent p {
-  max-width: 650px;
-  margin: 0 auto 28px;
+  max-width: 550px;
+  margin: 0 auto 21px;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .contactButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 25px;
-
+  gap: 8px;
+  padding: 11px 21px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50px;
   background: #ffffff;
-
   color: #087d4b;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
   text-decoration: none;
-
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contactButton:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 13px 28px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 11px 23px rgba(0, 0, 0, 0.2);
 }
 
 
@@ -615,7 +604,7 @@
 @keyframes cafeAppear {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
 
   to {
@@ -651,15 +640,15 @@
   .resultCard:last-child ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px 20px;
+    gap: 11px 16px;
   }
 
   .modelGrid {
-    gap: 16px;
+    gap: 14px;
   }
 
   .modelCard {
-    padding: 25px;
+    padding: 20px;
   }
 }
 
@@ -670,40 +659,40 @@
 
 @media (max-width: 700px) {
   .hero {
-    min-height: 350px;
+    min-height: 320px;
   }
 
   .heroOverlay {
-    padding: 55px 22px;
+    padding: 40px 18px;
   }
 
   .hero h1 {
-    font-size: 48px;
+    font-size: 40px;
   }
 
   .hero p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .introSection {
-    padding: 55px 22px 30px;
+    padding: 40px 18px 25px;
   }
 
   .introContent p {
-    font-size: 14px;
-    line-height: 1.85;
+    font-size: 12px;
+    line-height: 1.75;
   }
 
   .resultsSection {
-    width: calc(100% - 36px);
-    margin-top: 30px;
+    width: calc(100% - 32px);
+    margin-top: 25px;
   }
 
   .resultsCards {
     grid-template-columns: 1fr;
-    max-width: 500px;
+    max-width: 450px;
     margin: 0 auto;
-    gap: 17px;
+    gap: 13px;
   }
 
   .resultCard:last-child {
@@ -715,55 +704,55 @@
   }
 
   .resultCard {
-    padding: 24px;
+    padding: 20px;
   }
 
   .gallerySection {
-    margin-top: 70px;
+    margin-top: 50px;
   }
 
   .galleryItem {
-    width: 260px;
-    height: 185px;
+    width: 230px;
+    height: 160px;
   }
 
   .galleryTrack {
-    gap: 14px;
+    gap: 12px;
     animation-duration: 32s;
   }
 
   .modelSection {
-    width: calc(100% - 36px);
-    margin-top: 65px;
+    width: calc(100% - 32px);
+    margin-top: 50px;
   }
 
   .modelGrid {
     grid-template-columns: 1fr;
-    gap: 17px;
+    gap: 13px;
   }
 
   .modelCard {
-    padding: 25px;
+    padding: 20px;
   }
 
   .modelHeading p {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .conclusion {
-    padding: 23px;
-    margin-top: 25px;
+    padding: 19px;
+    margin-top: 22px;
   }
 
   .conclusion p {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .contactSection {
-    width: calc(100% - 36px);
-    margin-top: 60px;
-    padding: 50px 22px;
-    border-radius: 22px;
+    width: calc(100% - 32px);
+    margin-top: 45px;
+    padding: 38px 18px;
+    border-radius: 18px;
   }
 }
 
@@ -774,75 +763,75 @@
 
 @media (max-width: 480px) {
   .hero {
-    min-height: 310px;
+    min-height: 290px;
   }
 
   .heroLabel {
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 8px;
+    letter-spacing: 0.9px;
   }
 
   .hero h1 {
-    font-size: 41px;
+    font-size: 35px;
   }
 
   .introSection {
-    padding: 45px 18px 25px;
+    padding: 35px 15px 22px;
   }
 
   .resultsSection,
   .modelSection {
-    width: calc(100% - 28px);
+    width: calc(100% - 26px);
   }
 
   .sectionHeading h2,
   .modelHeading h2 {
-    font-size: 26px;
+    font-size: 23px;
   }
 
   .resultCard {
-    padding: 21px;
-    border-radius: 18px;
-  }
-
-  .resultCard h3 {
-    font-size: 19px;
-  }
-
-  .resultCard li {
-    font-size: 12px;
-  }
-
-  .galleryItem {
-    width: 230px;
-    height: 165px;
+    padding: 18px;
     border-radius: 15px;
   }
 
+  .resultCard h3 {
+    font-size: 17px;
+  }
+
+  .resultCard li {
+    font-size: 11px;
+  }
+
+  .galleryItem {
+    width: 205px;
+    height: 145px;
+    border-radius: 13px;
+  }
+
   .modelCard {
-    padding: 22px;
-    border-radius: 18px;
+    padding: 18px;
+    border-radius: 15px;
   }
 
   .modelCard h3 {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .conclusion {
-    padding: 20px;
+    padding: 17px;
   }
 
   .contactSection {
-    width: calc(100% - 28px);
-    padding: 45px 18px;
+    width: calc(100% - 26px);
+    padding: 35px 15px;
   }
 
   .contactContent h2 {
-    font-size: 27px;
+    font-size: 24px;
   }
 
   .contactContent p {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 

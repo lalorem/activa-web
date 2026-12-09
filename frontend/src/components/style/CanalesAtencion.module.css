@@ -12,10 +12,10 @@
   --texto: #1d2924;
   --muted: #65716b;
   --borde: rgba(0, 114, 206, 0.10);
-  --sombra: 0 15px 40px rgba(0, 80, 70, 0.09);
+  --sombra: 0 10px 25px rgba(0, 80, 70, 0.08);
 
   min-height: 100vh;
-  padding-bottom: 90px;
+  padding-bottom: 45px;
   background: var(--fondo);
   color: var(--texto);
 }
@@ -27,12 +27,12 @@
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 260px;
+  min-height: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 55px 20px;
+  padding: 35px 15px;
   background: linear-gradient(
     120deg,
     #0072CE,
@@ -51,26 +51,26 @@
 }
 
 .hero::before {
-  width: 300px;
-  height: 300px;
-  top: -170px;
+  width: 230px;
+  height: 230px;
+  top: -135px;
   left: 8%;
 }
 
 .hero::after {
-  width: 380px;
-  height: 380px;
-  bottom: -250px;
+  width: 280px;
+  height: 280px;
+  bottom: -190px;
   right: 5%;
 }
 
 .heroDecoracion {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 135px;
+  height: 135px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.10);
-  top: 20px;
+  top: 15px;
   right: 22%;
 }
 
@@ -82,18 +82,18 @@
 .heroEtiqueta {
   display: inline-block;
   color: white;
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 4px;
-  margin-bottom: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 7px;
 }
 
 .heroContenido h1 {
-  max-width: 850px;
+  max-width: 750px;
   margin: 0 auto;
   color: white;
   font-family: "Caveat Brush", cursive;
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
   font-weight: 400;
   line-height: 1.1;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
@@ -104,7 +104,7 @@
 ========================================= */
 
 .container {
-  width: min(1100px, 90%);
+  width: min(1000px, 92%);
   margin: 0 auto;
 }
 
@@ -115,9 +115,9 @@
 .canalesSection {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 110px;
+  gap: 65px;
   align-items: start;
-  padding: 90px 30px 75px;
+  padding: 55px 20px 45px;
 }
 
 .canalItem {
@@ -125,31 +125,31 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 390px;
+  max-width: 340px;
   margin: 0 auto;
   transition: transform 0.3s ease;
 }
 
 .canalItem:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
 }
 
 /* ICONOS */
 
 .iconoCanal {
-  width: 105px;
-  height: 105px;
+  width: 78px;
+  height: 78px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 32px;
+  border-radius: 24px;
   background: linear-gradient(
     135deg,
     rgba(0, 114, 206, 0.10),
     rgba(0, 166, 81, 0.13)
   );
   color: var(--azul);
-  margin-bottom: 25px;
+  margin-bottom: 18px;
   transition: all 0.3s ease;
 }
 
@@ -163,32 +163,32 @@
 }
 
 .canalItem:hover .iconoCanal {
-  transform: scale(1.08) rotate(-4deg);
+  transform: scale(1.06) rotate(-4deg);
   border-radius: 50%;
 }
 
 /* TEXTOS */
 
 .canalItem h2 {
-  margin: 0 0 16px;
+  margin: 0 0 11px;
   color: var(--texto);
   font-family: "Caveat Brush", cursive;
-  font-size: 2.4rem;
+  font-size: 2rem;
   font-weight: 400;
 }
 
 .canalItem p {
   margin: 0;
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
 .telefonoLink {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: 9px;
   color: var(--azul);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 800;
   text-decoration: none;
   transition: color 0.3s ease;
@@ -203,12 +203,12 @@
 ========================================= */
 
 .citasSection {
-  max-width: 850px;
-  margin: 15px auto 0;
-  padding: 45px 55px;
+  max-width: 720px;
+  margin: 5px auto 0;
+  padding: 32px 35px;
   background: var(--tarjeta);
   border: 1px solid var(--borde);
-  border-radius: 28px;
+  border-radius: 22px;
   box-shadow: var(--sombra);
   display: flex;
   flex-direction: column;
@@ -217,34 +217,35 @@
 }
 
 .iconoCita {
-  width: 70px;
-  height: 70px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 22px;
+  border-radius: 17px;
   background: linear-gradient(
     135deg,
     rgba(0, 114, 206, 0.10),
     rgba(199, 230, 0, 0.20)
   );
   color: var(--verde);
-  margin-bottom: 18px;
+  margin-bottom: 13px;
 }
 
 .citasSection h2 {
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   color: var(--texto);
   font-family: "Caveat Brush", cursive;
-  font-size: 2.5rem;
+  font-size: 2.1rem;
   font-weight: 400;
 }
 
 .citasSection > p {
-  max-width: 600px;
-  margin: 0 0 23px;
+  max-width: 540px;
+  margin: 0 0 18px;
   color: var(--muted);
-  line-height: 1.7;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 /* BOTÓN DE CITA */
@@ -253,21 +254,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 30px;
+  gap: 8px;
+  padding: 11px 24px;
   border-radius: 50px;
   background: linear-gradient(120deg, #0072CE, #00A651);
   color: white;
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 750;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 114, 206, 0.20);
+  box-shadow: 0 6px 16px rgba(0, 114, 206, 0.20);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .botonCita:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 13px 28px rgba(0, 114, 206, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 114, 206, 0.28);
 }
 
 /* =========================================
@@ -276,8 +277,8 @@
 
 .horario {
   width: 100%;
-  margin-top: 35px;
-  padding-top: 27px;
+  margin-top: 25px;
+  padding-top: 20px;
   border-top: 1px solid var(--borde);
 }
 
@@ -285,23 +286,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 13px;
   color: var(--verde);
 }
 
 .horarioTitulo h3 {
   margin: 0;
   color: var(--texto);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
 .horario p {
-  margin: 9px 0;
+  margin: 7px 0;
   color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 0.84rem;
+  line-height: 1.6;
 }
 
 .horario strong {
@@ -318,7 +319,7 @@
   --texto: #f1f5f9;
   --muted: #b3c0cc;
   --borde: rgba(255, 255, 255, 0.08);
-  --sombra: 0 15px 40px rgba(0, 0, 0, 0.25);
+  --sombra: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 :global([data-theme="dark"]) .iconoCanal {
@@ -334,70 +335,117 @@
 }
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE - TABLET
 ========================================= */
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 220px;
+    min-height: 175px;
   }
 
   .canalesSection {
-    gap: 55px;
-    padding: 70px 10px 60px;
+    gap: 35px;
+    padding: 42px 10px 35px;
   }
 
   .canalItem h2 {
-    font-size: 2.1rem;
+    font-size: 1.8rem;
   }
 
   .iconoCanal {
-    width: 90px;
-    height: 90px;
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
   }
 
   .citasSection {
-    padding: 38px 30px;
+    max-width: 650px;
+    padding: 28px 25px;
   }
 }
 
+/* =========================================
+   RESPONSIVE - MÓVIL
+========================================= */
+
 @media (max-width: 550px) {
   .hero {
-    min-height: 200px;
+    min-height: 160px;
+    padding: 25px 12px;
   }
 
   .heroContenido h1 {
-    font-size: 2.8rem;
+    font-size: 2.3rem;
+  }
+
+  .heroEtiqueta {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
   }
 
   .canalesSection {
     grid-template-columns: 1fr;
-    gap: 65px;
-    padding: 60px 5px;
+    gap: 38px;
+    padding: 38px 5px;
   }
 
   .canalItem {
-    max-width: 350px;
+    max-width: 310px;
   }
 
   .canalItem h2 {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
+  }
+
+  .canalItem p {
+    font-size: 0.83rem;
+  }
+
+  .iconoCanal {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+  }
+
+  .telefonoLink {
+    font-size: 1.05rem;
   }
 
   .citasSection {
-    padding: 35px 20px;
-    border-radius: 22px;
+    padding: 26px 17px;
+    border-radius: 18px;
+  }
+
+  .iconoCita {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
   }
 
   .citasSection h2 {
-    font-size: 2.1rem;
+    font-size: 1.85rem;
+  }
+
+  .citasSection > p {
+    font-size: 0.82rem;
+  }
+
+  .botonCita {
+    padding: 10px 18px;
+    font-size: 0.78rem;
+  }
+
+  .horario {
+    margin-top: 20px;
+    padding-top: 16px;
   }
 
   .horario p {
-    font-size: 0.9rem;
+    font-size: 0.78rem;
   }
 
   .horarioTitulo h3 {
-    font-size: 1.05rem;
+    font-size: 0.92rem;
   }
 }

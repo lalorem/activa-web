@@ -38,9 +38,10 @@ function BotonSubir() {
       title="Volver arriba"
       tabIndex={visible ? 0 : -1}
     >
-      <ArrowUp size={23} weight="bold" />
+      <ArrowUp size={19} weight="bold" />
     </button>
   );
 }
 
 export default BotonSubir;
+  

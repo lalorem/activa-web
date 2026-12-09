@@ -1,3 +1,9 @@
+
+/* =========================================================
+   TRANSPARENCIA - ACTIVA
+   Paleta oficial: Lima + Verde + Azul
+========================================================= */
+
 .transparenciaPage {
     --trans-lima: #C7E600;
     --trans-verde: #00A651;
@@ -13,7 +19,7 @@
     --trans-text: #1d2924;
     --trans-muted: #65716b;
     --trans-border: rgba(0, 114, 206, 0.12);
-    --trans-shadow: 0 15px 40px rgba(0, 80, 70, 0.08);
+    --trans-shadow: 0 12px 30px rgba(0, 80, 70, 0.08);
 
     width: 100%;
     min-height: 100vh;
@@ -34,7 +40,7 @@
     --trans-text: #f8fafc;
     --trans-muted: #b0bdca;
     --trans-border: #3b5068;
-    --trans-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    --trans-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -44,11 +50,11 @@
 
 .hero {
     position: relative;
-    min-height: 75vh;
+    min-height: 52vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 100px 25px;
+    padding: 65px 25px;
     isolation: isolate;
     overflow: hidden;
 
@@ -72,10 +78,10 @@
 }
 
 .hero::before {
-    width: 360px;
-    height: 360px;
-    top: -150px;
-    right: -100px;
+    width: 300px;
+    height: 300px;
+    top: -125px;
+    right: -80px;
     background: radial-gradient(circle,
             rgba(199, 230, 0, 0.28),
             rgba(199, 230, 0, 0.03) 70%,
@@ -83,9 +89,9 @@
 }
 
 .hero::after {
-    width: 280px;
-    height: 280px;
-    bottom: -100px;
+    width: 230px;
+    height: 230px;
+    bottom: -85px;
     left: 8%;
     background: radial-gradient(circle,
             rgba(0, 166, 81, 0.25),
@@ -101,7 +107,7 @@
 .heroContent {
     position: relative;
     z-index: 2;
-    width: min(900px, 100%);
+    width: min(800px, 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -113,8 +119,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
-    margin-bottom: 28px;
+    padding: 8px 16px;
+    margin-bottom: 20px;
 
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 999px;
@@ -123,27 +129,27 @@
     backdrop-filter: blur(12px);
 
     color: rgba(255, 255, 255, 0.95);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.7px;
 }
 
 .heroContent h1 {
-    margin: 0 0 22px;
+    margin: 0 0 16px;
     color: #ffffff;
-    font-size: clamp(3.2rem, 7vw, 6.3rem);
+    font-size: clamp(2.6rem, 6vw, 5rem);
     font-weight: 800;
     line-height: 1;
-    letter-spacing: -2.5px;
+    letter-spacing: -2px;
 }
 
 .heroContent p {
-    max-width: 700px;
+    max-width: 600px;
     margin: 0;
 
     color: rgba(255, 255, 255, 0.93);
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.8;
+    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    line-height: 1.7;
 }
 
 
@@ -159,7 +165,7 @@
     }
 
     50% {
-        transform: translateY(-18px) translateX(-10px);
+        transform: translateY(-14px) translateX(-8px);
     }
 }
 
@@ -171,17 +177,17 @@
 .intro {
     position: relative;
     z-index: 2;
-    width: min(950px, calc(100% - 40px));
-    margin: -45px auto 0;
-    padding: 35px 40px;
+    width: min(850px, calc(100% - 40px));
+    margin: -35px auto 0;
+    padding: 27px 30px;
 
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
 
     background: var(--trans-card);
     border: 1px solid var(--trans-border);
-    border-radius: 22px;
+    border-radius: 18px;
     box-shadow: var(--trans-shadow);
 
     transition: background 0.3s ease, border-color 0.3s ease;
@@ -189,8 +195,8 @@
 
 .introIcon {
     flex-shrink: 0;
-    width: 65px;
-    height: 65px;
+    width: 55px;
+    height: 55px;
 
     display: flex;
     align-items: center;
@@ -198,15 +204,15 @@
 
     color: #ffffff;
     background: var(--trans-gradient);
-    border-radius: 19px;
-    box-shadow: 0 8px 20px rgba(0, 130, 90, 0.16);
+    border-radius: 15px;
+    box-shadow: 0 8px 18px rgba(0, 130, 90, 0.16);
 }
 
 .intro p {
     margin: 0;
     color: var(--trans-muted);
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 12.5px;
+    line-height: 1.75;
 }
 
 
@@ -215,39 +221,39 @@
 ========================================================= */
 
 .modulesSection {
-    padding: 90px 20px 110px;
+    padding: 65px 20px 80px;
     background: var(--trans-bg);
 }
 
 .sectionHeading {
-    max-width: 750px;
-    margin: 0 auto 45px;
+    max-width: 650px;
+    margin: 0 auto 32px;
     text-align: center;
 }
 
 .sectionHeading>span {
     display: inline-block;
-    margin-bottom: 13px;
+    margin-bottom: 10px;
 
     color: var(--trans-verde);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
 }
 
 .sectionHeading h2 {
-    margin: 0 0 15px;
+    margin: 0 0 12px;
     color: var(--trans-text);
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
     font-weight: 800;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.6px;
 }
 
 .sectionHeading p {
     margin: 0;
     color: var(--trans-muted);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.65;
 }
 
 
@@ -256,12 +262,12 @@
 ========================================================= */
 
 .modulesList {
-    width: min(1120px, 100%);
+    width: min(1000px, 100%);
     margin: 0 auto;
 
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
 }
 
 
@@ -273,7 +279,7 @@
     width: 100%;
     background: var(--trans-card);
     border: 1px solid var(--trans-border);
-    border-radius: 22px;
+    border-radius: 18px;
     box-shadow: var(--trans-shadow);
     overflow: hidden;
 
@@ -295,17 +301,25 @@
 
 .moduleSummary {
     width: 100%;
-    min-height: 105px;
-    padding: 24px 30px;
+    min-height: 82px;
+    padding: 18px 23px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 18px;
 
     cursor: pointer;
     list-style: none;
     color: var(--trans-text);
+
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    background: transparent;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
 
     transition: background 0.3s ease;
 }
@@ -330,7 +344,7 @@
 .moduleInfo {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 17px;
     min-width: 0;
 }
 
@@ -341,8 +355,8 @@
 
 .moduleNumber {
     flex-shrink: 0;
-    width: 55px;
-    height: 55px;
+    width: 47px;
+    height: 47px;
 
     display: flex;
     align-items: center;
@@ -350,13 +364,13 @@
 
     color: #ffffff;
     background: var(--trans-gradient);
-    border-radius: 17px;
+    border-radius: 14px;
 
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.5px;
 
-    box-shadow: 0 8px 20px rgba(0, 130, 90, 0.16);
+    box-shadow: 0 7px 17px rgba(0, 130, 90, 0.16);
 }
 
 
@@ -366,9 +380,9 @@
 
 .moduleTitle {
     color: var(--trans-text);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
-    line-height: 1.5;
+    line-height: 1.45;
     text-align: left;
 }
 
@@ -379,8 +393,8 @@
 
 .moduleToggle {
     flex-shrink: 0;
-    width: 46px;
-    height: 46px;
+    width: 39px;
+    height: 39px;
 
     display: flex;
     align-items: center;
@@ -392,15 +406,17 @@
     border-radius: 50%;
 
     transition:
-        transform 0.35s ease,
+        transform 0.45s ease,
         background 0.3s ease,
         color 0.3s ease;
 }
 
-.module[open] .moduleToggle {
+.module[open] .moduleToggle,
+.moduleOpen .moduleToggle {
     color: #ffffff;
     background: var(--trans-gradient);
     border-color: transparent;
+    transform: rotate(180deg);
 }
 
 
@@ -409,7 +425,7 @@
 ========================================================= */
 
 .moduleContent {
-    padding: 0 30px 30px;
+    padding: 0 23px 23px;
     border-top: 1px solid var(--trans-border);
     color: var(--trans-text);
 
@@ -434,14 +450,14 @@
 ========================================================= */
 
 .moduleSubsection {
-    margin-top: 28px;
+    margin-top: 22px;
 }
 
 .moduleSubsection h4,
 .textSection h4 {
-    margin: 0 0 15px;
+    margin: 0 0 12px;
     color: var(--trans-azul);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
     line-height: 1.5;
 }
@@ -454,8 +470,8 @@
 .moduleLinksGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    padding-top: 25px;
+    gap: 14px;
+    padding-top: 20px;
 }
 
 .moduleSubsection .moduleLinksGrid {
@@ -471,11 +487,11 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 17px;
+    gap: 14px;
 
     width: 100%;
-    min-height: 100px;
-    padding: 20px;
+    min-height: 85px;
+    padding: 16px;
 
     box-sizing: border-box;
     overflow: hidden;
@@ -483,7 +499,7 @@
     color: var(--trans-text);
     background: var(--trans-card);
     border: 1px solid var(--trans-border);
-    border-radius: 18px;
+    border-radius: 15px;
 
     text-decoration: none;
 
@@ -508,20 +524,20 @@
     bottom: 0;
     left: 0;
 
-    width: 5px;
+    width: 4px;
     background: var(--trans-gradient);
 
     transition: width 0.3s ease;
 }
 
 .moduleLink:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: rgba(0, 114, 206, 0.3);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.09);
 }
 
 .moduleLink:hover::before {
-    width: 8px;
+    width: 7px;
 }
 
 
@@ -534,8 +550,8 @@
     z-index: 1;
     flex-shrink: 0;
 
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
 
     display: flex;
     align-items: center;
@@ -543,9 +559,9 @@
 
     color: #ffffff;
     background: var(--trans-gradient);
-    border-radius: 15px;
+    border-radius: 13px;
 
-    box-shadow: 0 8px 18px rgba(0, 130, 90, 0.15);
+    box-shadow: 0 7px 16px rgba(0, 130, 90, 0.15);
 }
 
 
@@ -562,19 +578,19 @@
 
 .linkText strong {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 
     color: var(--trans-text);
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 800;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
 .linkText small {
     display: block;
     color: var(--trans-muted);
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 11px;
+    line-height: 1.45;
 }
 
 
@@ -604,24 +620,24 @@
 ========================================================= */
 
 .textSection {
-    margin-top: 25px;
-    margin-bottom: 28px;
-    padding: 22px;
+    margin-top: 22px;
+    margin-bottom: 22px;
+    padding: 18px;
 
     background: rgba(0, 114, 206, 0.035);
     border: 1px solid var(--trans-border);
-    border-radius: 16px;
+    border-radius: 14px;
 }
 
 .textSection h4 {
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .textSection p {
     margin: 0;
     color: var(--trans-muted);
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 12.5px;
+    line-height: 1.7;
 }
 
 
@@ -638,7 +654,39 @@
 }
 
 :global([data-theme="dark"]) .moduleLink:hover {
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   APERTURA Y CIERRE SUAVE DE LOS MÓDULOS
+========================================================= */
+
+.moduleContentWrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moduleOpen .moduleContentWrapper {
+    grid-template-rows: 1fr;
+}
+
+.moduleContentInner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Evita que la animación de entrada interfiera con el cierre */
+
+.moduleContent {
+    animation: none;
+}
+
+.moduleOpen .moduleContent {
+    border-top: 1px solid var(--trans-border);
 }
 
 
@@ -649,15 +697,15 @@
 @media (max-width: 900px) {
 
     .hero {
-        min-height: 60vh;
+        min-height: 45vh;
     }
 
     .intro {
-        padding: 30px;
+        padding: 24px;
     }
 
     .modulesSection {
-        padding: 75px 20px 85px;
+        padding: 55px 20px 70px;
     }
 
     .moduleLinksGrid {
@@ -674,209 +722,228 @@
 @media (max-width: 600px) {
 
     .hero {
-        min-height: 55vh;
-        padding: 80px 20px;
+        min-height: 38vh;
+        padding: 60px 18px;
     }
 
     .heroLabel {
-        font-size: 10px;
-        letter-spacing: 1.5px;
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        padding: 7px 14px;
+        margin-bottom: 16px;
     }
 
     .heroContent h1 {
-        font-size: clamp(2.8rem, 12vw, 4rem);
-        letter-spacing: -1.5px;
+        font-size: clamp(2.4rem, 11vw, 3.5rem);
+        letter-spacing: -1.3px;
+        margin-bottom: 13px;
     }
 
     .heroContent p {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
+        line-height: 1.6;
     }
 
     .intro {
         width: calc(100% - 30px);
-        margin-top: -30px;
-        padding: 25px 20px;
+        margin-top: -25px;
+        padding: 20px 17px;
 
         flex-direction: column;
         align-items: flex-start;
-        gap: 18px;
+        gap: 14px;
+
+        border-radius: 16px;
     }
 
     .introIcon {
-        width: 55px;
-        height: 55px;
+        width: 47px;
+        height: 47px;
+        border-radius: 13px;
     }
 
     .intro p {
-        font-size: 13px;
+        font-size: 12px;
         text-align: left;
     }
 
     .modulesSection {
-        padding: 65px 15px 75px;
+        padding: 48px 15px 60px;
     }
 
     .sectionHeading {
-        margin-bottom: 30px;
+        margin-bottom: 25px;
     }
 
     .sectionHeading h2 {
-        font-size: 1.8rem;
+        font-size: 1.55rem;
     }
 
     .sectionHeading p {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .modulesList {
-        gap: 13px;
+        gap: 11px;
     }
 
     .module {
-        border-radius: 17px;
-    }
-
-    .moduleSummary {
-        min-height: 85px;
-        padding: 17px 15px;
-        gap: 12px;
-    }
-
-    .moduleInfo {
-        gap: 13px;
-    }
-
-    .moduleNumber {
-        width: 43px;
-        height: 43px;
-        min-width: 43px;
-        border-radius: 13px;
-        font-size: 13px;
-    }
-
-    .moduleTitle {
-        font-size: 12px;
-    }
-
-    .moduleToggle {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-    }
-
-    .moduleContent {
-        padding: 0 15px 20px;
-    }
-
-    .moduleLinksGrid {
-        gap: 12px;
-        padding-top: 18px;
-    }
-
-    .moduleLink {
-        min-height: 85px;
-        padding: 15px;
-        gap: 12px;
         border-radius: 15px;
     }
 
-    .linkIcon {
-        width: 43px;
-        height: 43px;
-        border-radius: 12px;
+    .moduleSummary {
+        min-height: 72px;
+        padding: 14px 13px;
+        gap: 10px;
     }
 
-    .linkText strong {
+    .moduleInfo {
+        gap: 11px;
+    }
+
+    .moduleNumber {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        border-radius: 11px;
         font-size: 12px;
     }
 
+    .moduleTitle {
+        font-size: 11.5px;
+    }
+
+    .moduleToggle {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+    }
+
+    .moduleContent {
+        padding: 0 13px 17px;
+    }
+
+    .moduleLinksGrid {
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    .moduleLink {
+        min-height: 75px;
+        padding: 13px;
+        gap: 10px;
+        border-radius: 13px;
+    }
+
+    .linkIcon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .linkText strong {
+        font-size: 11.5px;
+    }
+
     .linkText small {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .moduleSubsection h4,
     .textSection h4 {
-        font-size: 14px;
+        font-size: 13px;
+    }
+
+    .moduleSubsection {
+        margin-top: 18px;
     }
 
     .textSection {
-        padding: 17px;
+        padding: 14px;
+        margin-top: 18px;
+        margin-bottom: 18px;
     }
 
     .textSection p {
-        font-size: 13px;
+        font-size: 12px;
     }
 
 }
 
 
 /* =========================================================
-   APERTURA Y CIERRE SUAVE DE LOS MÓDULOS
+   RESPONSIVE - CELULARES PEQUEÑOS
 ========================================================= */
 
-/* El encabezado ahora funciona como botón */
+@media (max-width: 380px) {
 
-.moduleSummary {
-    font-family: inherit;
-    font-size: inherit;
-    text-align: left;
-    background: transparent;
-    border: none;
-    appearance: none;
-    -webkit-appearance: none;
+    .hero {
+        min-height: 35vh;
+    }
+
+    .heroContent h1 {
+        font-size: 2.2rem;
+    }
+
+    .intro {
+        padding: 17px 15px;
+    }
+
+    .sectionHeading h2 {
+        font-size: 1.4rem;
+    }
+
+    .moduleSummary {
+        padding: 12px 10px;
+    }
+
+    .moduleInfo {
+        gap: 9px;
+    }
+
+    .moduleNumber {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        font-size: 11px;
+    }
+
+    .moduleTitle {
+        font-size: 10.5px;
+    }
+
+    .moduleToggle {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    .moduleLink {
+        padding: 11px;
+    }
+
+    .linkIcon {
+        width: 34px;
+        height: 34px;
+    }
+
 }
 
-/* Animación real de altura */
 
-.moduleContentWrapper {
-    display: grid;
-    grid-template-rows: 0fr;
-    overflow: hidden;
-
-    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.moduleOpen .moduleContentWrapper {
-    grid-template-rows: 1fr;
-}
-
-/* Permite que el contenido se recoja sin saltos */
-
-.moduleContentInner {
-    min-height: 0;
-    overflow: hidden;
-}
-
-/* Contenido interior */
-
-.moduleContent {
-    animation: none;
-}
-
-/* Línea divisoria al abrir */
-
-.moduleOpen .moduleContent {
-    border-top: 1px solid var(--trans-border);
-}
-
-/* Animación del botón */
-
-.moduleToggle {
-    transition:
-        transform 0.45s ease,
-        background 0.3s ease,
-        color 0.3s ease;
-}
-
-.moduleOpen .moduleToggle {
-    transform: rotate(180deg);
-}
-
-/* Respeto por usuarios que prefieren menos movimiento */
+/* =========================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .hero::before,
+    .hero::after {
+        animation: none;
+    }
+
     .moduleContentWrapper,
     .moduleToggle {
         transition: none;
     }
+
 }

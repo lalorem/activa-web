@@ -1,3 +1,4 @@
+
 .aboutPage {
   --about-blue: #0b3f5a;
   --about-blue-light: #125f91;
@@ -15,8 +16,8 @@
   --card-bg: #f6fafd;
   --card-surface: #ffffff;
   --card-border: rgba(18, 95, 145, 0.12);
-  --card-shadow: 0 18px 45px rgba(11, 63, 90, 0.08);
-  --card-shadow-hover: 0 24px 55px rgba(11, 63, 90, 0.14);
+  --card-shadow: 0 12px 30px rgba(11, 63, 90, 0.08);
+  --card-shadow-hover: 0 18px 36px rgba(11, 63, 90, 0.14);
   --pill-bg: linear-gradient(135deg, rgba(18, 95, 145, 0.12), rgba(144, 203, 27, 0.14));
 }
 
@@ -25,14 +26,15 @@
   --card-bg: #131c24;
   --card-surface: #18232d;
   --card-border: rgba(255, 255, 255, 0.09);
-  --card-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 24px 55px rgba(0, 0, 0, 0.4);
+  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.4);
   --pill-bg: linear-gradient(135deg, rgba(18, 95, 145, 0.28), rgba(144, 203, 27, 0.2));
 }
 
 /* =================================================
-   HERO (Se mantiene intacto)
+   HERO
 ================================================= */
+
 .aboutHero {
   position: relative;
   min-height: 88vh;
@@ -199,10 +201,11 @@
 }
 
 /* =================================================
-   SECCIÓN NUESTRO EQUIPO (DISEÑO ORGÁNICO CENTRADO)
+   SECCIÓN NUESTRO EQUIPO
 ================================================= */
+
 .teamEditorial {
-  padding: 100px 24px 120px;
+  padding: 65px 24px 80px;
   background: var(--bg-surface);
   color: var(--text-main);
   position: relative;
@@ -212,17 +215,17 @@
 .teamHeaderCenter {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 70px;
+  margin: 0 auto 38px;
   position: relative;
   z-index: 2;
 }
 
 .teamHeaderCenter h2 {
   font-family: 'Caveat Brush', cursive;
-  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-size: clamp(2.8rem, 5vw, 4.3rem);
   font-weight: 400;
   line-height: 1;
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   color: var(--about-blue);
 }
 
@@ -247,20 +250,21 @@
 }
 
 .teamHeaderDescription {
-  max-width: 720px;
+  max-width: 680px;
   margin: 0 auto;
   font-family: var(--font-main), 'Poppins', sans-serif;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.91rem;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
-/* Contenedor centrado con espacio lateral (no ocupa toda la pantalla) */
+/* CONTENEDOR DE TARJETAS */
+
 .teamList {
   display: flex;
   flex-direction: column;
-  gap: 44px;
-  max-width: 1120px;
+  gap: 22px;
+  max-width: 850px;
   width: 100%;
   margin: 0 auto;
   position: relative;
@@ -268,13 +272,14 @@
 }
 
 /* TARJETA DE DIRECTIVO */
+
 .teamCard {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 48px;
-  padding: 44px 52px;
-  border-radius: 32px;
+  gap: 26px;
+  padding: 24px 30px;
+  border-radius: 23px;
   background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-surface) 100%);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
@@ -284,22 +289,24 @@
 }
 
 .teamCard:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--card-shadow-hover);
 }
 
-/* Alternar posición de foto en tarjetas pares para dinamismo visual */
+/* ALTERNAR POSICIÓN DE FOTO */
+
 .teamCard:nth-child(even) {
   flex-direction: row-reverse;
 }
 
-/* Ondas de fondo dentro de cada tarjeta */
+/* ONDAS DE FONDO */
+
 .cardBgWaveTop {
   position: absolute;
   top: 0;
   right: 0;
-  width: 380px;
-  height: 150px;
+  width: 270px;
+  height: 105px;
   pointer-events: none;
   z-index: -1;
 }
@@ -308,8 +315,8 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 480px;
-  height: 160px;
+  width: 330px;
+  height: 110px;
   pointer-events: none;
   z-index: -1;
 }
@@ -322,26 +329,28 @@
 }
 
 /* =================================================
-   COLUMNA DE FOTOGRAFÍA ORGÁNICA (ESTILO BLOB)
+   COLUMNA DE FOTOGRAFÍA
 ================================================= */
+
 .teamImageCol {
   position: relative;
-  flex: 0 0 310px;
-  width: 310px;
-  height: 335px;
+  flex: 0 0 205px;
+  width: 205px;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
 }
 
-/* Rayitas decorativas arriba a la izquierda */
+/* RAYITAS DECORATIVAS */
+
 .sparkLines {
   position: absolute;
   top: 4px;
   left: 6px;
-  width: 46px;
-  height: 46px;
+  width: 32px;
+  height: 32px;
   color: var(--about-blue);
   z-index: 5;
   pointer-events: none;
@@ -351,13 +360,14 @@
   color: var(--about-lime);
 }
 
-/* Manchas orgánicas detrás del marco */
+/* MANCHAS ORGÁNICAS */
+
 .blobBackBlue {
   position: absolute;
-  top: -8px;
-  left: 26px;
-  width: 145px;
-  height: 145px;
+  top: -5px;
+  left: 18px;
+  width: 100px;
+  height: 100px;
   background: linear-gradient(135deg, #125f91, #0b3f5a);
   border-radius: 58% 42% 48% 52% / 45% 58% 42% 55%;
   z-index: 1;
@@ -365,10 +375,10 @@
 
 .blobBackGreen {
   position: absolute;
-  top: 18px;
+  top: 15px;
   right: 2px;
-  width: 120px;
-  height: 165px;
+  width: 85px;
+  height: 115px;
   background: linear-gradient(160deg, #90cb1b, #4caf50);
   border-radius: 42% 58% 62% 38% / 48% 42% 58% 52%;
   z-index: 1;
@@ -376,10 +386,10 @@
 
 .blobBackLime {
   position: absolute;
-  bottom: -4px;
-  left: 14px;
-  width: 225px;
-  height: 135px;
+  bottom: -3px;
+  left: 12px;
+  width: 155px;
+  height: 90px;
   background: linear-gradient(90deg, #0b3f5a 0%, #125f91 45%, #90cb1b 100%);
   border-radius: 64% 36% 45% 55% / 58% 62% 38% 42%;
   z-index: 1;
@@ -387,24 +397,25 @@
 
 .dotAccent {
   position: absolute;
-  bottom: 14px;
-  right: 14px;
-  width: 18px;
-  height: 18px;
+  bottom: 12px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #b7eb38, #7cb518);
   box-shadow: 0 4px 10px rgba(144, 203, 27, 0.35);
   z-index: 4;
 }
 
-/* Marco con silueta orgánica y borde blanco limpio */
+/* MARCO DE FOTOGRAFÍA */
+
 .organicPhotoFrame {
   position: relative;
-  width: 278px;
-  height: 300px;
+  width: 185px;
+  height: 205px;
   border-radius: 46% 54% 58% 42% / 42% 46% 54% 58%;
-  border: 5px solid #ffffff;
-  box-shadow: 0 14px 32px rgba(11, 63, 90, 0.16);
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(11, 63, 90, 0.16);
   overflow: hidden;
   z-index: 3;
   background: #e9f1f6;
@@ -432,8 +443,9 @@
 }
 
 /* =================================================
-   COLUMNA DE TEXTO Y JERARQUÍA
+   COLUMNA DE TEXTO
 ================================================= */
+
 .teamTextCol {
   flex: 1;
   min-width: 0;
@@ -441,21 +453,22 @@
   z-index: 2;
 }
 
-/* Píldora del cargo */
+/* CARGO */
+
 .rolePill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 18px;
+  gap: 7px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--pill-bg);
   border: 1px solid rgba(18, 95, 145, 0.14);
-  margin-bottom: 14px;
+  margin-bottom: 9px;
 }
 
 .roleDot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #b5eb3b, #78b314);
   flex-shrink: 0;
@@ -463,7 +476,7 @@
 
 .rolePill span:last-child {
   font-family: var(--font-main), 'Poppins', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.73rem;
   font-weight: 700;
   color: var(--about-blue);
   letter-spacing: 0.2px;
@@ -473,20 +486,21 @@
   color: #e2f1fa;
 }
 
-/* Nombre bicolor + subrayado orgánico */
+/* NOMBRE */
+
 .nameWrapper {
   display: inline-block;
-  margin-bottom: 20px;
+  margin-bottom: 11px;
   max-width: 100%;
 }
 
 .nameWrapper h3 {
   font-family: var(--font-main), 'Poppins', sans-serif;
-  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
   font-weight: 800;
   line-height: 1.12;
   margin: 0;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.5px;
 }
 
 .firstName {
@@ -503,110 +517,139 @@
 
 .nameUnderline {
   display: block;
-  width: min(230px, 75%);
-  height: 14px;
-  margin-top: 4px;
+  width: min(160px, 75%);
+  height: 10px;
+  margin-top: 3px;
 }
 
-/* Descripción con barra lateral verde */
+/* DESCRIPCIÓN */
+
 .teamDesc {
   position: relative;
-  padding-left: 18px;
+  padding-left: 13px;
   border-left: 3px solid var(--about-lime);
 }
 
 .teamDesc p {
   font-family: var(--font-main), 'Poppins', sans-serif;
-  font-size: 0.94rem;
-  line-height: 1.72;
+  font-size: 0.82rem;
+  line-height: 1.58;
   color: var(--text-main);
   opacity: 0.92;
   margin: 0;
 }
 
 .teamDesc p + p {
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 /* =================================================
    RESPONSIVE DESIGN
 ================================================= */
+
 @media (max-width: 1024px) {
+  .teamList {
+    max-width: 680px;
+    gap: 20px;
+  }
+
   .teamCard,
   .teamCard:nth-child(even) {
     flex-direction: column;
     text-align: center;
-    padding: 40px 34px;
-    gap: 28px;
+    padding: 25px 24px;
+    gap: 15px;
   }
 
   .teamImageCol {
     flex: 0 0 auto;
-    width: 290px;
-    height: 315px;
+    width: 205px;
+    height: 220px;
   }
 
   .organicPhotoFrame {
-    width: 260px;
-    height: 280px;
+    width: 180px;
+    height: 195px;
   }
 
   .nameUnderline {
-    margin: 6px auto 0;
+    margin: 5px auto 0;
   }
 
   .teamDesc {
     text-align: left;
-    padding-left: 16px;
+    padding-left: 13px;
   }
 }
 
 @media (max-width: 768px) {
-  .aboutHero { min-height: 72vh; }
-  .aboutHeroContent { padding: 50px 20px 80px; }
+  .aboutHero {
+    min-height: 72vh;
+  }
+
+  .aboutHeroContent {
+    padding: 50px 20px 80px;
+  }
 
   .teamEditorial {
-    padding: 70px 16px 90px;
+    padding: 55px 16px 70px;
+  }
+
+  .teamHeaderCenter {
+    margin-bottom: 30px;
+  }
+
+  .teamHeaderDescription {
+    font-size: 0.88rem;
+  }
+
+  .teamList {
+    gap: 17px;
   }
 
   .teamCard,
   .teamCard:nth-child(even) {
-    padding: 32px 22px;
-    border-radius: 24px;
+    padding: 22px 18px;
+    border-radius: 20px;
+    gap: 13px;
   }
 
   .teamImageCol {
-    width: 260px;
-    height: 285px;
+    width: 190px;
+    height: 205px;
   }
 
   .organicPhotoFrame {
-    width: 235px;
-    height: 255px;
+    width: 170px;
+    height: 185px;
   }
 
   .blobBackBlue {
-    width: 120px;
-    height: 120px;
+    width: 90px;
+    height: 90px;
   }
 
   .blobBackGreen {
-    width: 100px;
-    height: 140px;
+    width: 78px;
+    height: 105px;
   }
 
   .blobBackLime {
-    width: 190px;
-    height: 115px;
+    width: 140px;
+    height: 85px;
+  }
+
+  .nameWrapper {
+    margin-bottom: 10px;
   }
 
   .nameWrapper h3 {
-    font-size: clamp(1.55rem, 6.5vw, 2rem);
+    font-size: clamp(1.35rem, 5vw, 1.65rem);
   }
 
   .teamDesc p {
-    font-size: 0.9rem;
-    line-height: 1.68;
+    font-size: 0.83rem;
+    line-height: 1.55;
   }
 }
 
@@ -625,33 +668,86 @@
     );
   }
 
-  .aboutHeroContent { padding: 95px 16px 78px; }
-  .aboutScrollIndicator { display: none; }
+  .aboutHeroContent {
+    padding: 95px 16px 78px;
+  }
+
+  .aboutScrollIndicator {
+    display: none;
+  }
+
+  .teamEditorial {
+    padding: 45px 13px 60px;
+  }
+
+  .teamHeaderCenter {
+    margin-bottom: 26px;
+  }
 
   .teamCard,
   .teamCard:nth-child(even) {
-    padding: 28px 16px;
+    padding: 20px 14px;
+    border-radius: 18px;
+    gap: 12px;
   }
 
   .teamImageCol {
-    width: 235px;
-    height: 255px;
+    width: 175px;
+    height: 190px;
   }
 
   .organicPhotoFrame {
-    width: 210px;
-    height: 228px;
+    width: 155px;
+    height: 170px;
     border-width: 4px;
   }
 
   .rolePill {
-    padding: 6px 14px;
+    padding: 5px 11px;
+    margin-bottom: 8px;
   }
 
   .rolePill span:last-child {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+  }
+
+  .nameWrapper h3 {
+    font-size: 1.35rem;
+  }
+
+  .teamDesc {
+    padding-left: 11px;
+  }
+
+  .teamDesc p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .blobBackBlue {
+    width: 85px;
+    height: 85px;
+  }
+
+  .blobBackGreen {
+    width: 72px;
+    height: 100px;
+  }
+
+  .blobBackLime {
+    width: 125px;
+    height: 78px;
+  }
+
+  .sparkLines {
+    width: 29px;
+    height: 29px;
   }
 }
+
+/* =================================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .aboutHeroImage,

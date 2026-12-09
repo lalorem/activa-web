@@ -1,3 +1,4 @@
+
 /* =========================================
    RENDICIÓN DE CUENTAS
 ========================================= */
@@ -11,12 +12,12 @@
   --texto: #1d2924;
   --muted: #65716b;
   --borde: rgba(0, 114, 206, 0.10);
-  --sombra: 0 15px 40px rgba(0, 80, 70, 0.09);
+  --sombra: 0 10px 25px rgba(0, 80, 70, 0.08);
 
   min-height: 100vh;
   background: var(--fondo);
   color: var(--texto);
-  padding-bottom: 80px;
+  padding-bottom: 45px;
 }
 
 /* =========================================
@@ -26,12 +27,12 @@
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 260px;
+  min-height: 195px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 55px 20px;
+  padding: 35px 15px;
   background: linear-gradient(
     120deg,
     #0072CE,
@@ -50,26 +51,26 @@
 }
 
 .hero::before {
-  width: 300px;
-  height: 300px;
-  top: -170px;
+  width: 230px;
+  height: 230px;
+  top: -135px;
   left: 8%;
 }
 
 .hero::after {
-  width: 380px;
-  height: 380px;
-  bottom: -250px;
+  width: 280px;
+  height: 280px;
+  bottom: -190px;
   right: 5%;
 }
 
 .heroDecoracion {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 135px;
+  height: 135px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.10);
-  top: 20px;
+  top: 15px;
   right: 22%;
 }
 
@@ -81,17 +82,17 @@
 .heroEtiqueta {
   display: inline-block;
   color: white;
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 4px;
-  margin-bottom: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 7px;
 }
 
 .heroContenido h1 {
   margin: 0;
   color: white;
   font-family: "Caveat Brush", cursive;
-  font-size: clamp(3rem, 7vw, 5rem);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
   font-weight: 400;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
@@ -101,7 +102,7 @@
 ========================================= */
 
 .container {
-  width: min(1150px, 90%);
+  width: min(1050px, 92%);
   margin: 0 auto;
 }
 
@@ -110,19 +111,19 @@
 ========================================= */
 
 .introduccionSection {
-  max-width: 950px;
-  margin: 65px auto 85px;
+  max-width: 850px;
+  margin: 42px auto 55px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
 }
 
 .introduccionTexto {
   margin: 0;
   color: var(--texto);
-  font-size: 1.08rem;
-  line-height: 1.9;
+  font-size: 0.94rem;
+  line-height: 1.7;
   text-align: justify;
 }
 
@@ -130,21 +131,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 16px 25px;
+  gap: 9px;
+  padding: 12px 21px;
   border-radius: 50px;
   background: linear-gradient(120deg, #0072CE, #00A651);
   color: white;
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.85rem;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 114, 206, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 114, 206, 0.2);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .botonPrincipal:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 13px 28px rgba(0, 114, 206, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 114, 206, 0.28);
 }
 
 /* =========================================
@@ -153,33 +154,33 @@
 
 .sectionHeading {
   text-align: center;
-  margin-bottom: 45px;
+  margin-bottom: 30px;
 }
 
 .sectionHeading > span {
   display: inline-block;
   color: var(--verde);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 8px;
+  letter-spacing: 2.5px;
+  margin-bottom: 6px;
 }
 
 .sectionHeading h2 {
   margin: 0;
   color: var(--texto);
   font-family: "Caveat Brush", cursive;
-  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 4vw, 2.9rem);
   font-weight: 400;
   line-height: 1.15;
 }
 
 .sectionHeading p {
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 12px auto 0;
-  max-width: 650px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 9px auto 0;
+  max-width: 580px;
 }
 
 /* =========================================
@@ -187,56 +188,56 @@
 ========================================= */
 
 .informesSection {
-  margin-bottom: 110px;
+  margin-bottom: 65px;
 }
 
 .graficasGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 16px;
   align-items: stretch;
 }
 
 .graficaItem {
   min-width: 0;
   margin: 0;
-  padding: 12px;
+  padding: 9px;
   background: var(--tarjeta);
   border: 1px solid var(--borde);
-  border-radius: 18px;
+  border-radius: 15px;
   box-shadow: var(--sombra);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .graficaItem:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px rgba(0, 80, 70, 0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 80, 70, 0.13);
 }
 
 .graficaImagen {
   display: block;
   width: 100%;
-  height: 145px;
+  height: 115px;
   object-fit: cover;
   object-position: center;
   background: #f5f8f7;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .graficaContenido {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 13px;
-  padding: 16px 5px 5px;
+  gap: 10px;
+  padding: 12px 4px 4px;
   text-align: center;
 }
 
 .graficaContenido h3 {
   margin: 0;
   color: var(--texto);
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 750;
 }
 
@@ -244,19 +245,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 10px 13px;
+  gap: 6px;
+  padding: 8px 11px;
   border-radius: 30px;
   background: linear-gradient(120deg, #0072CE, #00A651);
   color: white;
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   transition: transform 0.25s ease;
 }
 
 .botonDescarga:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 /* =========================================
@@ -264,7 +265,7 @@
 ========================================= */
 
 .gobernacionSection {
-  padding-top: 10px;
+  padding-top: 5px;
 }
 
 .nubeGrid {
@@ -272,9 +273,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-items: center;
   align-items: center;
-  column-gap: 55px;
-  row-gap: 65px;
-  padding: 35px 15px 55px;
+  column-gap: 35px;
+  row-gap: 35px;
+  padding: 20px 10px 35px;
 }
 
 /* =========================================
@@ -283,7 +284,7 @@
 
 .nubeCard {
   --nube-color: #0072CE;
-  
+
   position: relative;
   isolation: isolate;
 
@@ -292,10 +293,10 @@
   justify-content: center;
 
   width: 100%;
-  max-width: 460px;
-  height: 280px;
+  max-width: 380px;
+  height: 225px;
 
-  padding: 40px 55px;
+  padding: 30px 40px;
 
   background: transparent;
   border: none;
@@ -310,14 +311,13 @@
 }
 
 /* =========================================
-   SILUETA DE NUBE SIN BORDE Y CON ILUMINACIÓN
+   SILUETA DE NUBE
 ========================================= */
 
 .nubeCard::before {
   content: "";
   position: absolute;
   z-index: -1;
-
   inset: 0;
 
   background-image: var(--nube-imagen);
@@ -325,9 +325,8 @@
   background-repeat: no-repeat;
   background-size: 100% 100%;
 
-  /* Iluminación difusa y brillo interior simulado para un aspecto etéreo y suave */
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.06))
-          drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.06))
+          drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
 
   transition: filter 0.3s ease, transform 0.3s ease, background-image 0.3s ease;
 }
@@ -351,7 +350,7 @@
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  gap: 9px;
   width: 100%;
 
   text-align: center;
@@ -359,16 +358,16 @@
 
 .nubeEtiqueta {
   color: var(--nube-color);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 850;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   transition: color 0.3s ease;
 }
 
 .nubeContenido strong {
   color: var(--texto);
   font-family: "Caveat Brush", cursive;
-  font-size: 2.1rem;
+  font-size: 1.75rem;
   font-weight: 400;
   line-height: 1.15;
 }
@@ -376,59 +375,54 @@
 .nubeEnlace {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 
   color: var(--nube-color);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 750;
 
   transition: gap 0.25s ease, color 0.3s ease;
 }
 
 /* =========================================
-   COLORES PASTELES ILUMINADOS SIN BORDE
-   (Modo Claro / Default)
+   COLORES PASTEL - MODO CLARO
 ========================================= */
 
-/* 2021 - VERDE OLIVA / LIMA PASTEL */
 .nube1 {
   --nube-color: #738800;
   --nube-imagen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 250'%3E%3Cpath d='M98 58 C110 28 148 18 174 46 C193 18 230 14 255 45 C278 20 318 27 331 61 C361 69 375 101 354 125 C380 145 369 180 337 189 C331 220 291 234 261 210 C239 242 194 242 170 212 C137 234 96 222 87 197 C56 205 26 179 45 150 C13 141 10 104 43 92 C37 64 68 43 98 58 Z' fill='%23F4F8DC'/%3E%3C/svg%3E");
 }
 
-/* 2022 - AZUL PASTEL */
 .nube2 {
   --nube-color: #0060B0;
   --nube-imagen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 250'%3E%3Cpath d='M98 58 C110 28 148 18 174 46 C193 18 230 14 255 45 C278 20 318 27 331 61 C361 69 375 101 354 125 C380 145 369 180 337 189 C331 220 291 234 261 210 C239 242 194 242 170 212 C137 234 96 222 87 197 C56 205 26 179 45 150 C13 141 10 104 43 92 C37 64 68 43 98 58 Z' fill='%23E6F3FF'/%3E%3C/svg%3E");
 }
 
-/* 2023 - VERDE PASTEL */
 .nube3 {
   --nube-color: #008A43;
   --nube-imagen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 250'%3E%3Cpath d='M98 58 C110 28 148 18 174 46 C193 18 230 14 255 45 C278 20 318 27 331 61 C361 69 375 101 354 125 C380 145 369 180 337 189 C331 220 291 234 261 210 C239 242 194 242 170 212 C137 234 96 222 87 197 C56 205 26 179 45 150 C13 141 10 104 43 92 C37 64 68 43 98 58 Z' fill='%23E5F7EE'/%3E%3C/svg%3E");
 }
 
-/* 2024 - LIMA PASTEL */
 .nube4 {
   --nube-color: #8CA000;
   --nube-imagen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 250'%3E%3Cpath d='M98 58 C110 28 148 18 174 46 C193 18 230 14 255 45 C278 20 318 27 331 61 C361 69 375 101 354 125 C380 145 369 180 337 189 C331 220 291 234 261 210 C239 242 194 242 170 212 C137 234 96 222 87 197 C56 205 26 179 45 150 C13 141 10 104 43 92 C37 64 68 43 98 58 Z' fill='%23F4F9D9'/%3E%3C/svg%3E");
 }
 
 /* =========================================
-   EFECTOS HOVER E ILUMINACIÓN DINÁMICA
+   EFECTOS HOVER
 ========================================= */
 
 .nubeCard:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
 }
 
 .nubeCard:hover::before {
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.08))
-          drop-shadow(0 0 18px rgba(255, 255, 255, 0.95));
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.08))
+          drop-shadow(0 0 15px rgba(255, 255, 255, 0.95));
 }
 
 .nubeCard:hover .nubeEnlace {
-  gap: 12px;
+  gap: 10px;
 }
 
 .nubeCard:focus-visible {
@@ -446,14 +440,15 @@
   --texto: #f1f5f9;
   --muted: #b3c0cc;
   --borde: rgba(255, 255, 255, 0.08);
-  --sombra: 0 15px 40px rgba(0, 0, 0, 0.25);
+  --sombra: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 :global([data-theme="dark"]) .graficaImagen {
   background: #243442;
 }
 
-/* Nubes en Modo Oscuro (Fondos oscuros suaves con brillo e iluminación adaptada) */
+/* Nubes en modo oscuro */
+
 :global([data-theme="dark"]) .nube1 {
   --nube-color: #C7E600;
   --nube-imagen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 250'%3E%3Cpath d='M98 58 C110 28 148 18 174 46 C193 18 230 14 255 45 C278 20 318 27 331 61 C361 69 375 101 354 125 C380 145 369 180 337 189 C331 220 291 234 261 210 C239 242 194 242 170 212 C137 234 96 222 87 197 C56 205 26 179 45 150 C13 141 10 104 43 92 C37 64 68 43 98 58 Z' fill='%231B2A32'/%3E%3C/svg%3E");
@@ -475,13 +470,13 @@
 }
 
 :global([data-theme="dark"]) .nubeCard::before {
-  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.4))
-          drop-shadow(0 0 14px rgba(255, 255, 255, 0.08));
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4))
+          drop-shadow(0 0 10px rgba(255, 255, 255, 0.08));
 }
 
 :global([data-theme="dark"]) .nubeCard:hover::before {
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6))
-          drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 15px rgba(255, 255, 255, 0.15));
 }
 
 /* =========================================
@@ -490,42 +485,49 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 220px;
+    min-height: 180px;
   }
 
   .introduccionSection {
-    margin: 45px auto 65px;
+    margin: 32px auto 45px;
+    gap: 17px;
   }
 
   .graficasGrid {
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .graficaImagen {
-    height: 230px;
+    height: 145px;
+  }
+
+  .informesSection {
+    margin-bottom: 48px;
   }
 
   .nubeGrid {
-    column-gap: 25px;
-    row-gap: 45px;
+    column-gap: 18px;
+    row-gap: 25px;
+    padding: 15px 5px 30px;
   }
 
   .nubeCard {
-    height: 225px;
-    padding: 30px 45px;
+    height: 190px;
+    padding: 25px 30px;
   }
 
   .nubeContenido strong {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
 
   .nubeEtiqueta {
-    font-size: 0.65rem;
-    letter-spacing: 2px;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
   }
 
   .nubeEnlace {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -535,58 +537,115 @@
 
 @media (max-width: 550px) {
   .hero {
-    min-height: 190px;
+    min-height: 165px;
+    padding: 25px 12px;
+  }
+
+  .heroContenido h1 {
+    font-size: 2.4rem;
+  }
+
+  .heroEtiqueta {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
   }
 
   .container {
     width: 92%;
   }
 
+  .introduccionSection {
+    margin: 28px auto 38px;
+    gap: 16px;
+  }
+
   .introduccionTexto {
-    font-size: 0.98rem;
+    font-size: 0.86rem;
+    line-height: 1.65;
   }
 
   .botonPrincipal {
     width: 100%;
-    padding: 15px 12px;
-    font-size: 0.88rem;
+    padding: 11px 12px;
+    font-size: 0.8rem;
   }
 
-  .graficasGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .graficaImagen {
-    height: 240px;
+  .sectionHeading {
+    margin-bottom: 22px;
   }
 
   .sectionHeading h2 {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
+  }
+
+  .sectionHeading p {
+    font-size: 0.82rem;
+  }
+
+  .sectionHeading > span {
+    font-size: 0.62rem;
+  }
+
+  .graficasGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .graficaItem {
+    padding: 7px;
+    border-radius: 12px;
+  }
+
+  .graficaImagen {
+    height: 105px;
+    border-radius: 8px;
+  }
+
+  .graficaContenido {
+    gap: 8px;
+    padding: 10px 3px 3px;
+  }
+
+  .graficaContenido h3 {
+    font-size: 0.75rem;
+  }
+
+  .botonDescarga {
+    padding: 7px 9px;
+    font-size: 0.66rem;
+  }
+
+  .informesSection {
+    margin-bottom: 40px;
   }
 
   .nubeGrid {
     grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 30px 0 45px;
+    gap: 18px;
+    padding: 12px 0 25px;
   }
 
   .nubeCard {
     width: 100%;
-    max-width: 370px;
-    height: 230px;
-    padding: 30px 45px;
+    max-width: 310px;
+    height: 175px;
+    padding: 22px 35px;
   }
 
   .nubeContenido {
-    gap: 11px;
+    gap: 8px;
   }
 
   .nubeContenido strong {
-    font-size: 1.9rem;
+    font-size: 1.5rem;
   }
 
   .nubeEtiqueta {
-    font-size: 0.68rem;
+    font-size: 0.6rem;
+  }
+
+  .nubeEnlace {
+    font-size: 0.72rem;
   }
 }
 

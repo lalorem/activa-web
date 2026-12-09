@@ -5,19 +5,19 @@
 
 .botonSubir {
     position: fixed;
-    right: 30px;
-    bottom: 30px;
+    right: 25px;
+    bottom: 25px;
     z-index: 999;
 
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     border: none;
-    border-radius: 16px;
+    border-radius: 12px;
 
     background: linear-gradient(
         135deg,
@@ -33,7 +33,7 @@
     visibility: hidden;
     pointer-events: none;
 
-    transform: translateY(15px);
+    transform: translateY(12px);
 
     transition:
         opacity 0.3s ease,
@@ -67,9 +67,9 @@
 
     color: #0f172a;
 
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 
-    box-shadow: 0 8px 22px rgba(0, 114, 206, 0.25);
+    box-shadow: 0 6px 15px rgba(0, 114, 206, 0.20);
 }
 
 /* =========================================================
@@ -78,12 +78,22 @@
 
 @media (max-width: 768px) {
     .botonSubir {
-        width: 46px;
-        height: 46px;
+        width: 38px;
+        height: 38px;
 
-        right: 18px;
-        bottom: 20px;
+        right: 15px;
+        bottom: 18px;
 
-        border-radius: 14px;
+        border-radius: 11px;
+    }
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .botonSubir {
+        transition: none;
     }
 }

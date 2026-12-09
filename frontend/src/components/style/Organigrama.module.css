@@ -11,7 +11,7 @@
 
 .estructuraHero {
     position: relative;
-    min-height: 320px;
+    min-height: 240px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -24,11 +24,11 @@
 .estructuraHero::before {
     content: "";
     position: absolute;
-    width: 470px;
-    height: 470px;
+    width: 350px;
+    height: 350px;
     border-radius: 50%;
-    top: -290px;
-    right: -80px;
+    top: -220px;
+    right: -65px;
     background: rgba(255, 255, 255, 0.13);
     pointer-events: none;
 }
@@ -36,11 +36,11 @@
 .estructuraHero::after {
     content: "";
     position: absolute;
-    width: 350px;
-    height: 350px;
+    width: 260px;
+    height: 260px;
     border-radius: 50%;
-    bottom: -245px;
-    left: -90px;
+    bottom: -185px;
+    left: -70px;
     background: rgba(255, 255, 255, 0.10);
     pointer-events: none;
 }
@@ -63,7 +63,7 @@
 .estructuraHeroContent {
     position: relative;
     z-index: 2;
-    width: min(1100px, 90%);
+    width: min(1000px, 90%);
     margin: 0 auto;
     text-align: center;
     color: #ffffff;
@@ -74,7 +74,7 @@
 .estructuraHeroContent h1 {
     margin: 0;
     font-family: 'Caveat Brush', cursive;
-    font-size: clamp(48px, 6vw, 76px);
+    font-size: clamp(38px, 5vw, 60px);
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: 0.2px;
@@ -88,7 +88,7 @@
 ========================================================= */
 
 .estructuraSection {
-    padding: 70px 20px 90px;
+    padding: 38px 20px 48px;
     background: var(--bg-secondary);
 }
 
@@ -99,7 +99,7 @@
 
 .organigramaWrapper {
     width: 100%;
-    max-width: 1250px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -114,17 +114,17 @@
     width: 100%;
     padding: 0;
     border: none;
-    border-radius: 24px;
+    border-radius: 18px;
     overflow: hidden;
     background: #ffffff;
-    box-shadow: 0 15px 45px rgba(0, 114, 206, 0.1);
+    box-shadow: 0 12px 35px rgba(0, 114, 206, 0.1);
     cursor: zoom-in;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .organigramaPreview:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 55px rgba(0, 114, 206, 0.16);
+    transform: translateY(-3px);
+    box-shadow: 0 17px 40px rgba(0, 114, 206, 0.16);
 }
 
 
@@ -136,7 +136,7 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: 780px;
+    max-height: 520px;
     object-fit: contain;
     background: #ffffff;
     transition: transform 0.5s ease;
@@ -158,7 +158,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     opacity: 0;
     background: rgba(0, 166, 81, 0.48);
     color: #ffffff;
@@ -171,7 +171,7 @@
 
 .organigramaOverlay span {
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.3px;
 }
@@ -182,8 +182,8 @@
 ========================================================= */
 
 .zoomIcon {
-    width: 54px;
-    height: 54px;
+    width: 46px;
+    height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -202,15 +202,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin-top: 35px;
+    gap: 11px;
+    margin-top: 24px;
     text-align: center;
 }
 
 .organigramaDownload p {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     line-height: 1.5;
     color: var(--text-secondary);
 }
@@ -224,30 +224,30 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 14px 26px;
+    gap: 8px;
+    padding: 11px 22px;
     border: none;
     border-radius: 50px;
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: #ffffff;
     text-decoration: none;
     cursor: pointer;
     background: linear-gradient(135deg, #C7E600 0%, #00A651 48%, #0072CE 100%);
-    box-shadow: 0 8px 22px rgba(0, 114, 206, 0.22);
+    box-shadow: 0 7px 18px rgba(0, 114, 206, 0.22);
     transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .btnDownloadOrganigrama:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     filter: brightness(1.06);
-    box-shadow: 0 13px 30px rgba(0, 114, 206, 0.3);
+    box-shadow: 0 10px 25px rgba(0, 114, 206, 0.3);
 }
 
 .btnDownloadOrganigrama:active {
     transform: translateY(0);
-    box-shadow: 0 6px 15px rgba(0, 114, 206, 0.22);
+    box-shadow: 0 5px 12px rgba(0, 114, 206, 0.22);
 }
 
 
@@ -262,7 +262,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 25px;
+    padding: 18px;
     visibility: visible;
     opacity: 1;
 }
@@ -292,14 +292,14 @@
 .organigramaModalContent {
     position: relative;
     z-index: 2;
-    width: min(1400px, 96vw);
-    height: min(900px, 92vh);
+    width: min(1200px, 94vw);
+    height: min(780px, 90vh);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 16px;
     background: #0b1f2a;
-    box-shadow: 0 30px 90px rgba(0, 114, 206, 0.45);
+    box-shadow: 0 25px 70px rgba(0, 114, 206, 0.45);
     animation: aparecerModal 0.3s ease;
 }
 
@@ -322,11 +322,11 @@
 
 .modalClose {
     position: absolute;
-    top: 18px;
-    right: 18px;
+    top: 14px;
+    right: 14px;
     z-index: 10;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -350,20 +350,20 @@
 
 .modalControls {
     position: absolute;
-    top: 18px;
-    left: 18px;
+    top: 14px;
+    left: 14px;
     z-index: 10;
     display: flex;
-    gap: 7px;
-    padding: 6px;
+    gap: 5px;
+    padding: 5px;
     border-radius: 50px;
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(6px);
 }
 
 .modalControls button {
-    width: 38px;
-    height: 38px;
+    width: 33px;
+    height: 33px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -392,7 +392,7 @@
     align-items: center;
     justify-content: center;
     overflow: auto;
-    padding: 70px 40px 55px;
+    padding: 60px 30px 45px;
     cursor: grab;
     scrollbar-width: thin;
 }
@@ -420,18 +420,18 @@
 
 .modalHelp {
     position: absolute;
-    bottom: 14px;
+    bottom: 11px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 13px;
+    gap: 6px;
+    padding: 6px 11px;
     border-radius: 50px;
     background: rgba(0, 0, 0, 0.65);
     color: rgba(255, 255, 255, 0.88);
     font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     white-space: nowrap;
     pointer-events: none;
 }
@@ -454,7 +454,7 @@
 }
 
 :global([data-theme="dark"]) .organigramaPreview {
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
 }
 
 
@@ -465,33 +465,38 @@
 @media (max-width: 900px) {
 
     .estructuraHero {
-        padding: 70px 20px 65px;
+        min-height: 210px;
+        padding: 50px 20px;
     }
 
     .estructuraSection {
-        padding: 60px 18px 75px;
+        padding: 38px 18px 48px;
+    }
+
+    .organigramaWrapper {
+        max-width: 760px;
     }
 
     .organigramaPreview {
-        border-radius: 18px;
+        border-radius: 15px;
     }
 
     .organigramaPreview img {
-        max-height: 600px;
+        max-height: 430px;
     }
 
     .organigramaModal {
-        padding: 12px;
+        padding: 10px;
     }
 
     .organigramaModalContent {
         width: 100%;
-        height: 94vh;
-        border-radius: 15px;
+        height: 92vh;
+        border-radius: 13px;
     }
 
     .organigramaViewer {
-        padding: 65px 15px 50px;
+        padding: 58px 15px 42px;
     }
 }
 
@@ -503,19 +508,24 @@
 @media (max-width: 600px) {
 
     .estructuraHero {
-        padding: 60px 18px 55px;
+        min-height: 180px;
+        padding: 40px 18px;
     }
 
     .estructuraHeroContent h1 {
-        font-size: 3.1rem;
+        font-size: 2.5rem;
     }
 
     .estructuraSection {
-        padding: 50px 14px 65px;
+        padding: 30px 14px 40px;
+    }
+
+    .organigramaWrapper {
+        max-width: 100%;
     }
 
     .organigramaPreview img {
-        max-height: 450px;
+        max-height: 320px;
     }
 
     .organigramaOverlay {
@@ -526,31 +536,47 @@
             transparent 45%
         );
         justify-content: flex-end;
-        padding-bottom: 20px;
+        padding-bottom: 15px;
     }
 
     .zoomIcon {
-        width: 44px;
-        height: 44px;
+        width: 38px;
+        height: 38px;
     }
 
     .organigramaOverlay span {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
+    }
+
+    .organigramaDownload {
+        margin-top: 18px;
+        gap: 9px;
+    }
+
+    .organigramaDownload p {
+        font-size: 0.76rem;
     }
 
     .btnDownloadOrganigrama {
-        padding: 12px 21px;
-        font-size: 0.82rem;
+        padding: 10px 18px;
+        font-size: 0.76rem;
     }
 
     .modalControls {
-        top: 12px;
-        left: 12px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .modalControls button {
+        width: 30px;
+        height: 30px;
     }
 
     .modalClose {
-        top: 12px;
-        right: 12px;
+        top: 10px;
+        right: 10px;
+        width: 35px;
+        height: 35px;
     }
 
     .modalHelp {

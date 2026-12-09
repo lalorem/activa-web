@@ -1,53 +1,69 @@
 
 /* =========================================================
    FOOTER ACTIVA
-   ========================================================= */
+========================================================= */
 
 .footer {
   width: 100%;
   box-sizing: border-box;
-  padding: 50px 0 20px;
+  padding: 32px 0 15px;
   background: #0f172a;
   color: #ffffff;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
-  width: min(1200px, 92%);
+  width: min(1150px, 92%);
   margin: 0 auto;
 }
+
+/* =========================================================
+   DISTRIBUCIÓN
+========================================================= */
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.1fr 1.4fr 1.2fr 1.2fr;
-  gap: 35px;
+  gap: 25px;
   align-items: start;
-  margin-bottom: 40px;
+  margin-bottom: 25px;
 }
+
+/* =========================================================
+   MARCA Y LOGO
+========================================================= */
 
 .footer-brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 80px 20px 0 20px;
+  padding: 35px 15px 0;
 }
 
 .footer-logo {
   display: block;
-  width: 190px;
+  width: 155px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
-  margin-bottom: 22px;
+  margin-bottom: 15px;
 }
 
+/* =========================================================
+   TÍTULOS
+========================================================= */
+
 .footer-title {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   color: #c7e600;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
 }
+
+/* =========================================================
+   LISTAS Y ENLACES
+========================================================= */
 
 .footer-list {
   margin: 0;
@@ -56,11 +72,11 @@
 }
 
 .footer-list li {
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   color: #ffffff;
   opacity: 0.82;
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-size: 0.82rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
@@ -77,8 +93,12 @@
   text-underline-offset: 3px;
 }
 
+/* =========================================================
+   PARTE INFERIOR
+========================================================= */
+
 .footer-bottom {
-  padding-top: 18px;
+  padding-top: 13px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   text-align: center;
 }
@@ -87,34 +107,32 @@
   margin: 0;
   color: #ffffff;
   opacity: 0.7;
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
-
-
 
 /* =========================================================
    TABLET
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 1100px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 40px;
+    gap: 25px 30px;
   }
 
   .footer-brand {
-    padding: 20px 0 0;
+    padding: 10px 0 0;
   }
 }
 
 /* =========================================================
    CELULAR
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 600px) {
   .footer {
-    padding: 35px 0 18px;
+    padding: 28px 0 14px;
   }
 
   .container {
@@ -123,8 +141,8 @@
 
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    margin-bottom: 30px;
+    gap: 22px;
+    margin-bottom: 22px;
   }
 
   .footer-brand {
@@ -132,26 +150,32 @@
   }
 
   .footer-logo {
-    width: 175px;
+    width: 145px;
+    margin-bottom: 12px;
   }
 
   .footer-title {
-    margin-bottom: 14px;
-    font-size: 1.08rem;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
   }
 
   .footer-list li {
-    font-size: 0.88rem;
+    margin-bottom: 6px;
+    font-size: 0.80rem;
+  }
+
+  .footer-bottom {
+    padding-top: 11px;
   }
 
   .footer-bottom p {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
 }
 
 /* =========================================================
    ACCESIBILIDAD
-   ========================================================= */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .footer,

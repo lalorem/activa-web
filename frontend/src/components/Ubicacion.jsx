@@ -11,8 +11,6 @@ function Ubicacion() {
       <div className="container">
 
         <div className={styles.sectionHeader}>
-          <span className={styles.badgeTitle}>Encuéntranos</span>
-
           <h2>
             Nuestra <span>ubicación</span>
           </h2>
@@ -29,7 +27,7 @@ function Ubicacion() {
           <article className={styles.locationCard}>
             <div className={styles.locationTitle}>
               <div className={styles.titleIcon}>
-                <MapPin size={25} weight="fill" />
+                <MapPin size={23} weight="fill" />
               </div>
 
               <div>
@@ -53,7 +51,7 @@ function Ubicacion() {
           <article className={styles.locationCard}>
             <div className={styles.locationTitle}>
               <div className={styles.titleIcon}>
-                <PlayCircle size={25} weight="fill" />
+                <PlayCircle size={23} weight="fill" />
               </div>
 
               <div>
