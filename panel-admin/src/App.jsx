@@ -12,6 +12,8 @@ import AdminLayout from "./layouts/AdminLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Navegacion from "./pages/navegacion/Navegacion";
 import Login from "./pages/Login";
+import Usuarios from "./pages/usuarios/Usuarios";
+import Perfil from "./pages/perfil/Perfil";
 
 import {
   verificarSesion,
@@ -176,10 +178,9 @@ function App() {
             element={<PaginaEnConstruccion titulo="Calendario" />}
           />
 
-          <Route
-            path="usuarios"
-            element={<PaginaEnConstruccion titulo="Usuarios" />}
-          />
+          <Route path="usuarios" element={<Usuarios />} />
+
+          <Route path="perfil" element={<Perfil />} />
 
           <Route
             path="configuracion"

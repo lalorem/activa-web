@@ -18,6 +18,7 @@ import {
 
 import { NavLink, useNavigate } from "react-router-dom";
 import { cerrarSesion } from "../services/auth";
+import { obtenerUsuarioGuardado } from "../services/auth";
 
 const menuSections = [
   {
@@ -78,6 +79,19 @@ function Sidebar() {
     });
   };
 
+  const usuario = obtenerUsuarioGuardado();
+
+const nombreUsuario = usuario?.nombre || "Usuario";
+const rolUsuario =
+  usuario?.rol === "administrativo" ? "Administrador" : "Editor";
+
+const iniciales = nombreUsuario
+  .split(" ")
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((palabra) => palabra[0].toUpperCase())
+  .join("");
+
   return (
     <aside className="admin-sidebar">
 
@@ -95,18 +109,22 @@ function Sidebar() {
 
 
       {/* PERFIL */}
-      <div className="sidebar-profile">
+      <button
+  className="sidebar-profile"
+  type="button"
+  onClick={() => navigate("/perfil")}
+>
+  <div className="profile-avatar">
+    {iniciales || "U"}
+  </div>
 
-        <div className="profile-avatar">AD</div>
+  <div className="profile-info">
+    <strong>{nombreUsuario}</strong>
+    <span>{rolUsuario}</span>
+  </div>
 
-        <div className="profile-info">
-          <strong>Administrador</strong>
-          <span>Gestión del sitio</span>
-        </div>
-
-        <ChevronRight size={17} />
-
-      </div>
+  <ChevronRight size={17} />
+</button>
 
 
       {/* NAVEGACIÓN */}

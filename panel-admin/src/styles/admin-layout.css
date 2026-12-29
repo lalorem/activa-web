@@ -37,6 +37,7 @@ body {
   display: flex;
   min-height: 100vh;
   width: 100%;
+  align-items: flex-start;
 }
 
 .admin-main {
@@ -51,16 +52,20 @@ body {
   padding: 32px;
 }
 
+
 /* =========================================================
-   MENÚ LATERAL
+   MENÚ LATERAL - ALTURA FIJA Y SCROLL INTERNO
 ========================================================= */
 
 .admin-sidebar {
   width: 270px;
   min-width: 270px;
-  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background:
     radial-gradient(
       circle at top left,
@@ -72,12 +77,15 @@ body {
   padding: 25px 17px 18px;
 }
 
+/* IDENTIDAD */
+
 .sidebar-brand {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 9px 27px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
 }
 
 .sidebar-logo {
@@ -113,14 +121,36 @@ body {
   font-size: 11px;
 }
 
+/* =========================================================
+   PERFIL DEL USUARIO
+========================================================= */
+
 .sidebar-profile {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 20px 0 24px;
   padding: 12px;
+  border: 1px solid transparent;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.07);
+  color: white;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-profile:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-profile:focus-visible {
+  outline: 2px solid var(--activa-lime);
+  outline-offset: 3px;
 }
 
 .profile-avatar {
@@ -131,6 +161,7 @@ body {
   place-items: center;
   border-radius: 11px;
   background: linear-gradient(135deg, #0072ce, #00a651);
+  color: white;
   font-size: 12px;
   font-weight: 800;
 }
@@ -144,7 +175,11 @@ body {
 }
 
 .profile-info strong {
+  overflow: hidden;
+  color: white;
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile-info span {
@@ -152,17 +187,43 @@ body {
   font-size: 10px;
 }
 
+/* NAVEGACIÓN CON DESPLAZAMIENTO INTERNO */
+
 .sidebar-navigation {
   display: flex;
   flex: 1;
+  min-height: 0;
   flex-direction: column;
   gap: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 4px 12px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.25);
+  border-radius: 10px;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.45);
 }
 
 .sidebar-section {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  flex-shrink: 0;
 }
 
 .sidebar-section-title {
@@ -186,6 +247,7 @@ body {
   font-size: 12px;
   font-weight: 500;
   transition: 0.2s ease;
+  flex-shrink: 0;
 }
 
 .sidebar-link:hover {
@@ -213,12 +275,15 @@ body {
   background: var(--activa-lime);
 }
 
+/* PARTE INFERIOR FIJA */
+
 .sidebar-bottom {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
 }
 
 .sidebar-status {
@@ -257,6 +322,7 @@ body {
   background: rgba(255, 255, 255, 0.08);
   color: white;
 }
+
 
 /* =========================================================
    BARRA SUPERIOR
