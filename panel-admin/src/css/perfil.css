@@ -58,7 +58,7 @@
 }
 
 /* =====================================================
-   CONTENIDO
+   CONTENIDO Y SECCIONES
 ===================================================== */
 
 .perfil-contenido {
@@ -141,6 +141,7 @@
 }
 
 .perfil-avatar img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -175,10 +176,10 @@
 .perfil-boton-foto,
 .perfil-boton-eliminar {
   display: inline-flex;
+  min-height: 36px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 36px;
   padding: 0 13px;
   border: 1px solid transparent;
   border-radius: 9px;
@@ -216,7 +217,7 @@
 }
 
 /* =====================================================
-   FORMULARIOS
+   FORMULARIOS Y CAMPOS
 ===================================================== */
 
 .perfil-formulario-grid {
@@ -278,6 +279,8 @@
   font-size: 10px;
   line-height: 1.5;
 }
+
+/* Campos con iconos */
 
 .perfil-input-icono {
   position: relative;
@@ -447,7 +450,7 @@
 }
 
 /* =====================================================
-   SEGURIDAD
+   SEGURIDAD Y CONTRASEÑA
 ===================================================== */
 
 .perfil-ayuda-password {
@@ -469,7 +472,7 @@
 }
 
 /* =====================================================
-   MENSAJES
+   MENSAJES DE ÉXITO Y ERROR
 ===================================================== */
 
 .perfil-mensaje {
@@ -509,7 +512,7 @@
 }
 
 /* =====================================================
-   CARGA Y ERRORES
+   ESTADOS DE CARGA Y ERROR
 ===================================================== */
 
 .perfil-cargando,
@@ -538,8 +541,23 @@
   cursor: pointer;
 }
 
+/* Indicador de carga CSS, sin componentes externos */
+
 .perfil-spinner {
-  animation: perfil-girar 1s linear infinite;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid #c7e600;
+  border-top-color: #0072ce;
+  border-radius: 50%;
+  animation: perfil-girar 0.7s linear infinite;
+}
+
+.perfil-cargando .perfil-spinner {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
 }
 
 @keyframes perfil-girar {
@@ -549,7 +567,7 @@
 }
 
 /* =====================================================
-   RESPONSIVE
+   RESPONSIVE - TABLET
 ===================================================== */
 
 @media (max-width: 760px) {
@@ -588,6 +606,10 @@
     grid-column: auto;
   }
 }
+
+/* =====================================================
+   RESPONSIVE - MÓVIL
+===================================================== */
 
 @media (max-width: 480px) {
   .perfil-encabezado-icono {

@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   UserRound,
@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
-  LoaderCircle,
   Mail,
   User,
   CalendarDays,
@@ -23,7 +22,16 @@ import "../../css/perfil.css";
 
 const API_URL = "http://127.0.0.1:8000";
 
+// =====================================================
+// COMPONENTE PERFIL
+// =====================================================
+
 function Perfil() {
+
+  // ===================================================
+  // ESTADOS
+  // ===================================================
+
   const [perfil, setPerfil] = useState(null);
 
   const [nombre, setNombre] = useState("");
@@ -46,18 +54,21 @@ function Perfil() {
   const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false);
 
   const [versionFoto, setVersionFoto] = useState(Date.now());
+  const [errorFoto, setErrorFoto] = useState(false);
 
   const inputFotoRef = useRef(null);
 
   const token = obtenerToken();
 
-  // =====================================================
+  // ===================================================
   // PETICIONES AL BACKEND
-  // =====================================================
+  // ===================================================
 
-  async function realizarPeticion(url, opciones = {}) {
+  const realizarPeticion = useCallback(async (url, opciones = {}) => {
+
     const respuesta = await fetch(`${API_URL}${url}`, {
       ...opciones,
+
       headers: {
         Authorization: `Bearer ${token}`,
         ...opciones.headers,
@@ -68,96 +79,151 @@ function Perfil() {
 
     if (!respuesta.ok) {
       throw new Error(
-        datos.detail || datos.mensaje || "No fue posible completar la operación."
+        datos.detail ||
+        datos.mensaje ||
+        "No fue posible completar la operación."
       );
     }
 
     return datos;
-  }
 
-  // =====================================================
+  }, [token]);
+
+  // ===================================================
   // CARGAR PERFIL
-  // =====================================================
+  // ===================================================
 
-  async function cargarPerfil() {
+  const cargarPerfil = useCallback(async (mostrarCarga = false) => {
+
     try {
-      setCargando(true);
+
+      if (mostrarCarga) {
+        setCargando(true);
+      }
 
       const datos = await realizarPeticion("/api/perfil/me");
 
       setPerfil(datos);
       setNombre(datos.nombre || "");
       setApellido(datos.apellido || "");
+
+      setErrorFoto(false);
+
+      return true;
+
     } catch (error) {
+
       setMensaje({
         tipo: "error",
         texto: error.message,
       });
+
+      return false;
+
     } finally {
-      setCargando(false);
+
+      if (mostrarCarga) {
+        setCargando(false);
+      }
+
     }
-  }
+
+  }, [realizarPeticion]);
+
+  // ===================================================
+  // CARGA INICIAL
+  // ===================================================
 
   useEffect(() => {
-    cargarPerfil();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
-  // =====================================================
+    cargarPerfil(true);
+
+  }, [cargarPerfil]);
+
+  // ===================================================
   // ACTUALIZAR INFORMACIÓN PERSONAL
-  // =====================================================
+  // ===================================================
 
   async function guardarPerfil(evento) {
+
     evento.preventDefault();
 
+    if (guardando) return;
+
     if (!nombre.trim() || !apellido.trim()) {
+
       setMensaje({
         tipo: "error",
         texto: "Escribe tu nombre y apellido.",
       });
+
       return;
     }
 
     try {
+
       setGuardando(true);
       setMensaje(null);
 
       await realizarPeticion("/api/perfil/me", {
+
         method: "PUT",
+
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
           nombre: nombre.trim(),
           apellido: apellido.trim(),
         }),
+
       });
 
-      await cargarPerfil();
+      const actualizado = await cargarPerfil();
+
+      if (!actualizado) {
+        throw new Error(
+          "Los cambios se enviaron, pero no fue posible actualizar la información mostrada."
+        );
+      }
 
       setMensaje({
         tipo: "exito",
         texto: "Tu información personal se actualizó correctamente.",
       });
+
     } catch (error) {
+
       setMensaje({
         tipo: "error",
         texto: error.message,
       });
+
     } finally {
+
       setGuardando(false);
+
     }
+
   }
 
-  // =====================================================
-  // SELECCIONAR Y SUBIR FOTO
-  // =====================================================
+  // ===================================================
+  // SELECCIONAR FOTO
+  // ===================================================
 
   function seleccionarFoto() {
+
     inputFotoRef.current?.click();
+
   }
 
+  // ===================================================
+  // SUBIR FOTO DE PERFIL
+  // ===================================================
+
   async function subirFoto(evento) {
+
     const archivo = evento.target.files?.[0];
 
     if (!archivo) return;
@@ -169,6 +235,7 @@ function Perfil() {
     ];
 
     if (!tiposPermitidos.includes(archivo.type)) {
+
       setMensaje({
         tipo: "error",
         texto: "Selecciona una imagen JPG, PNG o WEBP.",
@@ -179,6 +246,7 @@ function Perfil() {
     }
 
     if (archivo.size > 5 * 1024 * 1024) {
+
       setMensaje({
         tipo: "error",
         texto: "La imagen no puede superar los 5 MB.",
@@ -189,40 +257,65 @@ function Perfil() {
     }
 
     try {
+
       setSubiendoFoto(true);
       setMensaje(null);
 
       const formulario = new FormData();
+
       formulario.append("archivo", archivo);
 
       await realizarPeticion("/api/perfil/foto", {
+
         method: "POST",
+
         body: formulario,
+
       });
 
-      await cargarPerfil();
+      const actualizado = await cargarPerfil();
+
+      if (!actualizado) {
+        throw new Error(
+          "La fotografía se envió, pero no fue posible actualizar el perfil."
+        );
+      }
+
       setVersionFoto(Date.now());
+      setErrorFoto(false);
 
       setMensaje({
         tipo: "exito",
         texto: "Tu foto de perfil se actualizó correctamente.",
       });
+
     } catch (error) {
+
       setMensaje({
         tipo: "error",
         texto: error.message,
       });
+
     } finally {
+
       setSubiendoFoto(false);
-      evento.target.value = "";
+
+      if (evento.target) {
+        evento.target.value = "";
+      }
+
     }
+
   }
 
-  // =====================================================
+  // ===================================================
   // ELIMINAR FOTO
-  // =====================================================
+  // ===================================================
 
   async function eliminarFoto() {
+
+    if (eliminandoFoto || subiendoFoto) return;
+
     const confirmar = window.confirm(
       "¿Estás segura de que deseas eliminar tu foto de perfil?"
     );
@@ -230,6 +323,7 @@ function Perfil() {
     if (!confirmar) return;
 
     try {
+
       setEliminandoFoto(true);
       setMensaje(null);
 
@@ -237,120 +331,190 @@ function Perfil() {
         method: "DELETE",
       });
 
-      await cargarPerfil();
+      const actualizado = await cargarPerfil();
+
+      if (!actualizado) {
+        throw new Error(
+          "La foto se eliminó, pero no fue posible actualizar el perfil."
+        );
+      }
+
       setVersionFoto(Date.now());
+      setErrorFoto(false);
 
       setMensaje({
         tipo: "exito",
         texto: "Tu foto de perfil fue eliminada.",
       });
+
     } catch (error) {
+
       setMensaje({
         tipo: "error",
         texto: error.message,
       });
+
     } finally {
+
       setEliminandoFoto(false);
+
     }
+
   }
 
-  // =====================================================
+  // ===================================================
   // CAMBIAR CONTRASEÑA
-  // =====================================================
+  // ===================================================
 
   async function guardarPassword(evento) {
+
     evento.preventDefault();
 
+    if (cambiandoPassword) return;
+
     if (!passwordActual || !passwordNueva || !confirmarPassword) {
+
       setMensaje({
         tipo: "error",
         texto: "Completa todos los campos de contraseña.",
       });
+
       return;
     }
 
     if (passwordNueva.length < 12) {
+
       setMensaje({
         tipo: "error",
         texto: "La nueva contraseña debe tener mínimo 12 caracteres.",
       });
+
       return;
     }
 
     if (passwordNueva !== confirmarPassword) {
+
       setMensaje({
         tipo: "error",
         texto: "Las contraseñas nuevas no coinciden.",
       });
+
       return;
     }
 
     try {
+
       setCambiandoPassword(true);
       setMensaje(null);
 
       await realizarPeticion("/api/perfil/cambiar-password", {
+
         method: "PUT",
+
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
+
           password_actual: passwordActual,
           password_nueva: passwordNueva,
           confirmar_password: confirmarPassword,
+
         }),
+
       });
 
       setPasswordActual("");
       setPasswordNueva("");
       setConfirmarPassword("");
 
+      setMostrarActual(false);
+      setMostrarNueva(false);
+      setMostrarConfirmacion(false);
+
       setMensaje({
         tipo: "exito",
         texto: "Tu contraseña se cambió correctamente.",
       });
+
     } catch (error) {
+
       setMensaje({
         tipo: "error",
         texto: error.message,
       });
+
     } finally {
+
       setCambiandoPassword(false);
+
     }
+
   }
 
-  // =====================================================
-  // DATOS VISUALES
-  // =====================================================
+  // ===================================================
+  // ESTADOS DE CARGA Y ERROR
+  // ===================================================
 
   if (cargando) {
+
     return (
+
       <div className="perfil-cargando">
-        <LoaderCircle className="perfil-spinner" size={30} />
+
+        <span
+          className="perfil-spinner"
+          aria-hidden="true"
+        />
+
         <p>Cargando información de tu perfil...</p>
+
       </div>
+
     );
+
   }
 
   if (!perfil) {
+
     return (
+
       <div className="perfil-error">
+
         <AlertCircle size={25} />
+
         <p>No fue posible cargar tu perfil.</p>
-        <button type="button" onClick={cargarPerfil}>
+
+        <button
+          type="button"
+          onClick={() => cargarPerfil(true)}
+        >
           Intentar nuevamente
         </button>
+
       </div>
+
     );
+
   }
 
-  const nombreCompleto = `${perfil.nombre || ""} ${perfil.apellido || ""}`.trim();
+  // ===================================================
+  // DATOS VISUALES
+  // ===================================================
+
+  const nombreCompleto =
+    `${perfil.nombre || ""} ${perfil.apellido || ""}`.trim();
 
   const rol =
-    perfil.rol === "administrativo" ? "Administrador" : "Editor";
+    perfil.rol === "administrativo"
+      ? "Administrador"
+      : "Editor";
 
   const estado =
-    perfil.estado === "activo" ? "Activo" : "Inactivo";
+    perfil.estado === "activo"
+      ? "Activo"
+      : "Inactivo";
 
   const fotoUrl = perfil.foto_perfil
     ? `${API_URL}${perfil.foto_perfil}?v=${versionFoto}`
@@ -364,13 +528,20 @@ function Perfil() {
       })
     : "No disponible";
 
+  // ===================================================
+  // INTERFAZ
+  // ===================================================
+
   return (
+
     <div className="perfil-pagina">
 
       {/* ENCABEZADO */}
 
       <div className="perfil-encabezado">
+
         <div>
+
           <span className="perfil-etiqueta">
             ADMINISTRACIÓN ACTIVA
           </span>
@@ -380,17 +551,21 @@ function Perfil() {
           <p>
             Administra tu información personal y la seguridad de tu cuenta.
           </p>
+
         </div>
 
         <div className="perfil-encabezado-icono">
           <UserRound size={27} />
         </div>
+
       </div>
 
       {/* MENSAJES */}
 
       {mensaje && (
+
         <div className={`perfil-mensaje perfil-mensaje-${mensaje.tipo}`}>
+
           {mensaje.tipo === "exito" ? (
             <CheckCircle2 size={19} />
           ) : (
@@ -406,7 +581,9 @@ function Perfil() {
           >
             ×
           </button>
+
         </div>
+
       )}
 
       {/* CONTENIDO */}
@@ -418,6 +595,7 @@ function Perfil() {
         <section className="perfil-seccion perfil-seccion-personal">
 
           <div className="perfil-seccion-titulo">
+
             <div className="perfil-titulo-icono">
               <User size={20} />
             </div>
@@ -426,27 +604,33 @@ function Perfil() {
               <h2>Información personal</h2>
               <p>Actualiza los datos asociados a tu cuenta.</p>
             </div>
+
           </div>
 
-          {/* FOTO */}
+          {/* FOTO DE PERFIL */}
 
           <div className="perfil-foto-contenedor">
 
             <div className="perfil-avatar">
-              {fotoUrl ? (
+
+              {fotoUrl && !errorFoto ? (
+
                 <img
                   src={fotoUrl}
                   alt="Foto de perfil"
-                  onError={(evento) => {
-                    evento.currentTarget.style.display = "none";
-                  }}
+                  onError={() => setErrorFoto(true)}
                 />
+
               ) : (
+
                 <UserRound size={49} strokeWidth={1.5} />
+
               )}
+
             </div>
 
             <div className="perfil-foto-info">
+
               <strong>Foto de perfil</strong>
 
               <p>
@@ -462,33 +646,40 @@ function Perfil() {
                   onClick={seleccionarFoto}
                   disabled={subiendoFoto || eliminandoFoto}
                 >
+
                   {subiendoFoto ? (
-                    <LoaderCircle size={16} className="perfil-spinner" />
+                    <span className="perfil-spinner" aria-hidden="true" />
                   ) : (
                     <Camera size={16} />
                   )}
 
                   {subiendoFoto ? "Subiendo..." : "Cambiar foto"}
+
                 </button>
 
                 {perfil.foto_perfil && (
+
                   <button
                     type="button"
                     className="perfil-boton-eliminar"
                     onClick={eliminarFoto}
                     disabled={subiendoFoto || eliminandoFoto}
                   >
+
                     {eliminandoFoto ? (
-                      <LoaderCircle size={16} className="perfil-spinner" />
+                      <span className="perfil-spinner" aria-hidden="true" />
                     ) : (
                       <Trash2 size={16} />
                     )}
 
-                    Eliminar
+                    {eliminandoFoto ? "Eliminando..." : "Eliminar"}
+
                   </button>
+
                 )}
 
               </div>
+
             </div>
 
             <input
@@ -510,7 +701,10 @@ function Perfil() {
             <div className="perfil-formulario-grid">
 
               <div className="perfil-campo">
-                <label htmlFor="perfil-nombre">Nombre</label>
+
+                <label htmlFor="perfil-nombre">
+                  Nombre
+                </label>
 
                 <input
                   id="perfil-nombre"
@@ -521,10 +715,14 @@ function Perfil() {
                   maxLength={150}
                   required
                 />
+
               </div>
 
               <div className="perfil-campo">
-                <label htmlFor="perfil-apellido">Apellido</label>
+
+                <label htmlFor="perfil-apellido">
+                  Apellido
+                </label>
 
                 <input
                   id="perfil-apellido"
@@ -535,12 +733,17 @@ function Perfil() {
                   maxLength={150}
                   required
                 />
+
               </div>
 
               <div className="perfil-campo perfil-campo-completo">
-                <label htmlFor="perfil-correo">Correo institucional</label>
+
+                <label htmlFor="perfil-correo">
+                  Correo institucional
+                </label>
 
                 <div className="perfil-input-icono">
+
                   <Mail size={17} />
 
                   <input
@@ -553,29 +756,35 @@ function Perfil() {
                   <span className="perfil-no-editable">
                     No editable
                   </span>
+
                 </div>
 
                 <small>
                   El correo institucional está protegido y no puede modificarse desde aquí.
                 </small>
+
               </div>
 
             </div>
 
             <div className="perfil-formulario-footer">
+
               <button
                 type="submit"
                 className="perfil-boton-guardar"
                 disabled={guardando}
               >
+
                 {guardando ? (
-                  <LoaderCircle size={17} className="perfil-spinner" />
+                  <span className="perfil-spinner" aria-hidden="true" />
                 ) : (
                   <Save size={17} />
                 )}
 
                 {guardando ? "Guardando..." : "Guardar cambios"}
+
               </button>
+
             </div>
 
           </form>
@@ -587,6 +796,7 @@ function Perfil() {
         <section className="perfil-seccion perfil-seccion-cuenta">
 
           <div className="perfil-seccion-titulo">
+
             <div className="perfil-titulo-icono perfil-titulo-icono-verde">
               <ShieldCheck size={20} />
             </div>
@@ -595,6 +805,7 @@ function Perfil() {
               <h2>Datos de la cuenta</h2>
               <p>Información de tu acceso al panel administrativo.</p>
             </div>
+
           </div>
 
           <div className="perfil-datos-grid">
@@ -605,27 +816,40 @@ function Perfil() {
             </div>
 
             <div className="perfil-dato">
+
               <span>Rol asignado</span>
+
               <strong className="perfil-rol">
                 <ShieldCheck size={15} />
                 {rol}
               </strong>
+
             </div>
 
             <div className="perfil-dato">
+
               <span>Estado de la cuenta</span>
-              <strong className={`perfil-estado ${perfil.estado === "activo" ? "activo" : "inactivo"}`}>
+
+              <strong
+                className={`perfil-estado ${
+                  perfil.estado === "activo" ? "activo" : "inactivo"
+                }`}
+              >
                 <span />
                 {estado}
               </strong>
+
             </div>
 
             <div className="perfil-dato">
+
               <span>Miembro desde</span>
+
               <strong>
                 <CalendarDays size={15} />
                 {fechaCreacion}
               </strong>
+
             </div>
 
           </div>
@@ -637,6 +861,7 @@ function Perfil() {
         <section className="perfil-seccion perfil-seccion-seguridad">
 
           <div className="perfil-seccion-titulo">
+
             <div className="perfil-titulo-icono perfil-titulo-icono-azul">
               <LockKeyhole size={20} />
             </div>
@@ -645,18 +870,23 @@ function Perfil() {
               <h2>Seguridad de la cuenta</h2>
               <p>Actualiza tu contraseña para mantener protegida tu cuenta.</p>
             </div>
+
           </div>
 
           <form onSubmit={guardarPassword}>
 
             <div className="perfil-formulario-grid">
 
+              {/* CONTRASEÑA ACTUAL */}
+
               <div className="perfil-campo perfil-campo-completo">
+
                 <label htmlFor="password-actual">
                   Contraseña actual
                 </label>
 
                 <div className="perfil-input-icono">
+
                   <input
                     id="password-actual"
                     type={mostrarActual ? "text" : "password"}
@@ -671,17 +901,27 @@ function Perfil() {
                     onClick={() => setMostrarActual(!mostrarActual)}
                     aria-label="Mostrar u ocultar contraseña actual"
                   >
-                    {mostrarActual ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {mostrarActual ? (
+                      <EyeOff size={18} />
+                    ) : (
+                      <Eye size={18} />
+                    )}
                   </button>
+
                 </div>
+
               </div>
 
+              {/* NUEVA CONTRASEÑA */}
+
               <div className="perfil-campo">
+
                 <label htmlFor="password-nueva">
                   Nueva contraseña
                 </label>
 
                 <div className="perfil-input-icono">
+
                   <input
                     id="password-nueva"
                     type={mostrarNueva ? "text" : "password"}
@@ -696,17 +936,27 @@ function Perfil() {
                     onClick={() => setMostrarNueva(!mostrarNueva)}
                     aria-label="Mostrar u ocultar nueva contraseña"
                   >
-                    {mostrarNueva ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {mostrarNueva ? (
+                      <EyeOff size={18} />
+                    ) : (
+                      <Eye size={18} />
+                    )}
                   </button>
+
                 </div>
+
               </div>
 
+              {/* CONFIRMAR CONTRASEÑA */}
+
               <div className="perfil-campo">
+
                 <label htmlFor="password-confirmar">
                   Confirmar contraseña
                 </label>
 
                 <div className="perfil-input-icono">
+
                   <input
                     id="password-confirmar"
                     type={mostrarConfirmacion ? "text" : "password"}
@@ -721,32 +971,47 @@ function Perfil() {
                     onClick={() => setMostrarConfirmacion(!mostrarConfirmacion)}
                     aria-label="Mostrar u ocultar confirmación"
                   >
-                    {mostrarConfirmacion ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {mostrarConfirmacion ? (
+                      <EyeOff size={18} />
+                    ) : (
+                      <Eye size={18} />
+                    )}
                   </button>
+
                 </div>
+
               </div>
 
             </div>
 
             <div className="perfil-ayuda-password">
+
               <LockKeyhole size={16} />
+
               Tu nueva contraseña debe tener al menos 12 caracteres.
+
             </div>
 
             <div className="perfil-formulario-footer">
+
               <button
                 type="submit"
                 className="perfil-boton-password"
                 disabled={cambiandoPassword}
               >
+
                 {cambiandoPassword ? (
-                  <LoaderCircle size={17} className="perfil-spinner" />
+                  <span className="perfil-spinner" aria-hidden="true" />
                 ) : (
                   <LockKeyhole size={17} />
                 )}
 
-                {cambiandoPassword ? "Actualizando..." : "Cambiar contraseña"}
+                {cambiandoPassword
+                  ? "Actualizando..."
+                  : "Cambiar contraseña"}
+
               </button>
+
             </div>
 
           </form>
@@ -756,7 +1021,9 @@ function Perfil() {
       </div>
 
     </div>
+
   );
+
 }
 
 export default Perfil;

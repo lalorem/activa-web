@@ -1,16 +1,40 @@
-
-import os
 import uuid
-
 from pathlib import Path
 
 from fastapi import HTTPException, status, UploadFile
 
 from app.models.usuario import (
+    obtener_perfil,
+    obtener_usuario_por_id,
+    actualizar_perfil,
     actualizar_foto_perfil,
-    obtener_perfil
+    actualizar_password
 )
 
+from app.config.security import (
+    verificar_password,
+    crear_hash_password
+)
+
+
+# =========================================================
+# CONFIGURACIÓN DE FOTOGRAFÍAS
+# =========================================================
+
+CARPETA_PERFILES = (
+    Path(__file__).resolve().parents[2]
+    / "uploads"
+    / "perfiles"
+)
+
+EXTENSIONES_PERMITIDAS = {
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+}
+
+TAMANO_MAXIMO = 5 * 1024 * 1024
 
 
 # =========================================================
@@ -86,10 +110,31 @@ def editar_perfil(
 
 def eliminar_foto_perfil(usuario_actual: dict):
 
+    perfil = obtener_perfil(usuario_actual["id"])
+
+    if not perfil:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No se encontró el usuario."
+        )
+
     actualizar_foto_perfil(
         usuario_id=usuario_actual["id"],
         foto_perfil=None
     )
+
+    if perfil.get("foto_perfil"):
+
+        ruta_anterior = (
+            CARPETA_PERFILES
+            / Path(perfil["foto_perfil"]).name
+        )
+
+        if (
+            ruta_anterior.parent == CARPETA_PERFILES
+            and ruta_anterior.is_file()
+        ):
+            ruta_anterior.unlink()
 
     return {
         "mensaje": "La fotografía de perfil se eliminó correctamente."
@@ -99,17 +144,6 @@ def eliminar_foto_perfil(usuario_actual: dict):
 # =========================================================
 # CAMBIAR CONTRASEÑA
 # =========================================================
-
-from app.models.usuario import (
-    obtener_usuario_por_id,
-    actualizar_password
-)
-
-from app.config.security import (
-    verificar_password,
-    crear_hash_password
-)
-
 
 def cambiar_password(
     password_actual: str,
@@ -167,27 +201,12 @@ def cambiar_password(
 # SUBIR FOTO DE PERFIL
 # =========================================================
 
-CARPETA_PERFILES = (
-    Path(__file__).resolve().parents[2]
-    / "uploads"
-    / "perfiles"
-)
-
-EXTENSIONES_PERMITIDAS = {
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".webp"
-}
-
-TAMANO_MAXIMO = 5 * 1024 * 1024
-
-
 async def subir_foto_perfil(
     archivo: UploadFile,
     usuario_actual: dict
 ):
 
+    # Validar extensión
     extension = Path(archivo.filename or "").suffix.lower()
 
     if extension not in EXTENSIONES_PERMITIDAS:
@@ -196,6 +215,7 @@ async def subir_foto_perfil(
             detail="Formato no permitido. Utiliza JPG, PNG o WEBP."
         )
 
+    # Leer archivo y validar tamaño
     contenido = await archivo.read(TAMANO_MAXIMO + 1)
 
     if not contenido:
@@ -210,6 +230,7 @@ async def subir_foto_perfil(
             detail="La fotografía no puede superar los 5 MB."
         )
 
+    # Validar tipo MIME
     tipos_mime = {
         ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
@@ -240,34 +261,46 @@ async def subir_foto_perfil(
             detail="El archivo no es una imagen válida."
         )
 
+    # Consultar perfil actual
+    perfil_anterior = obtener_perfil(usuario_actual["id"])
+
+    if not perfil_anterior:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No se encontró el usuario."
+        )
+
+    # Crear carpeta si no existe
     CARPETA_PERFILES.mkdir(
         parents=True,
         exist_ok=True
     )
 
+    # Generar nombre único
     nombre_archivo = f"{uuid.uuid4().hex}{extension}"
 
     ruta_archivo = CARPETA_PERFILES / nombre_archivo
 
+    # Guardar fotografía
     with open(ruta_archivo, "wb") as imagen:
         imagen.write(contenido)
 
-    perfil_anterior = obtener_perfil(usuario_actual["id"])
-
     try:
+
         actualizar_foto_perfil(
             usuario_id=usuario_actual["id"],
             foto_perfil=f"/uploads/perfiles/{nombre_archivo}"
         )
 
     except Exception:
+
         if ruta_archivo.exists():
             ruta_archivo.unlink()
+
         raise
 
-    # Eliminar foto anterior únicamente si pertenece
-    # a la carpeta controlada de perfiles.
-    if perfil_anterior and perfil_anterior.get("foto_perfil"):
+    # Eliminar fotografía anterior
+    if perfil_anterior.get("foto_perfil"):
 
         ruta_anterior = (
             CARPETA_PERFILES
